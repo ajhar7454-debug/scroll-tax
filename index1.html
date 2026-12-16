@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="description" content="Scroll Tax — Desi Savage Ullu, 100+ Meme & Bollywood Roasts, Friend Battle & 5cm Reality Meter." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-512.png" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
+  <title>Scroll Tax — Desi Savage Ullu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+    input[type="range"] { -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 10px; border-radius: 999px;
+      background: linear-gradient(90deg, #10b981 0%, #f59e0b 45%, #ef4444 100%);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 26px; height: 26px; border-radius: 999px;
+      background: #ffffff; border: 3px solid #f43f5e; margin-top: -8px;
+      box-shadow: 0 4px 16px rgba(244, 63, 94, 0.5); transition: transform 0.15s ease;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.18s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes ulluFloat { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-6px) rotate(1.5deg); } }
+    @keyframes ulluAngry { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-3px) rotate(-2deg); } 75% { transform: translateX(3px) rotate(2deg); } }
+    .ullu-idle { animation: ulluFloat 3s ease-in-out infinite; }
+    .ullu-angry { animation: ulluAngry 0.35s ease-in-out infinite; }
+    .ullu-pop { transform: scale(1.12) rotate(-4deg) !important; transition: transform 0.12s ease; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-rose-500/30 pb-24">
+
+  <!-- Header -->
+  <header class="border-b border-slate-800/80 bg-slate-950/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500 via-fuchsia-600 to-amber-500 flex items-center justify-center shadow-lg shadow-rose-500/25">
+          <i data-lucide="flame" class="w-5 h-5 text-white"></i>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-black tracking-tight text-white">Scroll Tax</h1>
+          <p class="text-[11px] text-slate-400 hidden sm:block">Desi Savage Ullu • 5cm/Swipe</p>
+        </div>
+      </div>
+
+      <span id="rankPill" class="px-3 py-1 rounded-full text-xs font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30 truncate max-w-[190px]">
+        Mild Delusion 👀
+      </span>
+    </div>
+  </header>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed top-20 right-4 z-50 px-4 py-2.5 rounded-xl bg-slate-900 border border-rose-500/40 text-sm text-white shadow-2xl flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toastText">Done!</span>
+  </div>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+
+    <!-- ==================== TAB 1: ROAST ==================== -->
+    <div id="tab-roast" class="tab-panel active space-y-5">
+
+      <!-- 2D Desi Savage Ullu + Speech Bubble -->
+      <section class="bg-gradient-to-br from-rose-950/75 via-slate-900 to-slate-950 border border-rose-500/40 rounded-3xl p-4 sm:p-6 shadow-2xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 bg-slate-950/80 p-1 rounded-xl border border-slate-800">
+            <button data-mode="mild" class="mode-btn px-2.5 py-1 rounded-lg text-xs font-bold text-slate-400">Mild 😏</button>
+            <button data-mode="dark" class="mode-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-600 text-white">Dark 💀</button>
+            <button data-mode="nomercy" class="mode-btn px-2.5 py-1 rounded-lg text-xs font-bold text-slate-400">No Mercy 🩸</button>
+          </div>
+          <span class="text-[11px] font-semibold text-amber-300/80">Tap Ullu for roast 👇</span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center gap-4">
+          <!-- Custom 2D Animated SVG Desi Savage Ullu -->
+          <div id="ulluMascot" class="cursor-pointer select-none shrink-0 ullu-idle" title="Tap me!">
+            <svg width="132" height="132" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Aura Glow -->
+              <circle id="ulluAura" cx="70" cy="74" r="56" fill="url(#auraGrad)" opacity="0.35"/>
+              <!-- Horns (visible in angry mode) -->
+              <g id="ulluHorns" opacity="0">
+                <path d="M40 34 L28 12 L52 26 Z" fill="#ef4444"/>
+                <path d="M100 34 L112 12 L88 26 Z" fill="#ef4444"/>
+              </g>
+              <!-- Ear tufts -->
+              <path d="M36 42 L26 22 L52 34 Z" fill="#4c1d95"/>
+              <path d="M104 42 L114 22 L88 34 Z" fill="#4c1d95"/>
+              <!-- Body -->
+              <ellipse cx="70" cy="78" rx="44" ry="46" fill="url(#bodyGrad)" stroke="#a855f7" stroke-width="2.5"/>
+              <!-- Belly -->
+              <ellipse cx="70" cy="92" rx="28" ry="26" fill="#1e1b4b"/>
+              <path d="M56 86 Q70 92 84 86" stroke="#6366f1" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+              <path d="M58 96 Q70 102 82 96" stroke="#6366f1" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+              <!-- Face Mask -->
+              <circle cx="52" cy="60" r="18" fill="#0f172a" stroke="#c084fc" stroke-width="2"/>
+              <circle cx="88" cy="60" r="18" fill="#0f172a" stroke="#c084fc" stroke-width="2"/>
+
+              <!-- Eyes: Normal / Suspicious -->
+              <g id="eyesNormal">
+                <circle cx="52" cy="60" r="7" fill="#fde047"/>
+                <circle cx="54" cy="60" r="3.5" fill="#020617"/>
+                <circle cx="88" cy="60" r="7" fill="#fde047"/>
+                <circle cx="90" cy="60" r="3.5" fill="#020617"/>
+                <path d="M40 48 L62 53" stroke="#f43f5e" stroke-width="3" stroke-linecap="round"/>
+                <path d="M100 48 L78 53" stroke="#f43f5e" stroke-width="3" stroke-linecap="round"/>
+              </g>
+
+              <!-- Eyes: Cool Sunglasses (Mid) -->
+              <g id="eyesShades" opacity="0">
+                <rect x="35" y="50" width="30" height="18" rx="5" fill="#020617" stroke="#f59e0b" stroke-width="2.5"/>
+                <rect x="75" y="50" width="30" height="18" rx="5" fill="#020617" stroke="#f59e0b" stroke-width="2.5"/>
+                <line x1="65" y1="57" x2="75" y2="57" stroke="#f59e0b" stroke-width="3"/>
+                <line x1="40" y1="54" x2="50" y2="63" stroke="#ffffff" stroke-width="2" opacity="0.45"/>
+                <line x1="80" y1="54" x2="90" y2="63" stroke="#ffffff" stroke-width="2" opacity="0.45"/>
+              </g>
+
+              <!-- Eyes: Laser Red (Extreme) -->
+              <g id="eyesLaser" opacity="0">
+                <circle cx="52" cy="60" r="8" fill="#ef4444"/>
+                <circle cx="52" cy="60" r="3.5" fill="#ffffff"/>
+                <circle cx="88" cy="60" r="8" fill="#ef4444"/>
+                <circle cx="88" cy="60" r="3.5" fill="#ffffff"/>
+                <path d="M38 45 L64 55" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+                <path d="M102 45 L76 55" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+              </g>
+
+              <!-- Beak -->
+              <path d="M64 68 L76 68 L70 79 Z" fill="#f59e0b"/>
+              <!-- Left Wing holding Chai Cup -->
+              <path d="M26 76 Q14 92 30 102" stroke="#7e22ce" stroke-width="8" stroke-linecap="round" fill="none"/>
+              <rect x="14" y="92" width="14" height="13" rx="3" fill="#f8fafc" stroke="#f59e0b" stroke-width="1.5"/>
+              <path d="M18 89 Q19 85 21 89" stroke="#cbd5e1" stroke-width="1.5" fill="none"/>
+              <!-- Right Wing holding Phone -->
+              <path d="M114 76 Q126 92 110 102" stroke="#7e22ce" stroke-width="8" stroke-linecap="round" fill="none"/>
+              <rect x="108" y="88" width="13" height="20" rx="3" fill="#0f172a" stroke="#ec4899" stroke-width="2"/>
+              <rect x="111" y="91" width="7" height="12" rx="1" fill="#f43f5e" opacity="0.8"/>
+
+              <defs>
+                <radialGradient id="auraGrad" cx="0.5" cy="0.5" r="0.5">
+                  <stop offset="0%" stop-color="#f43f5e"/>
+                  <stop offset="100%" stop-color="#020617" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="bodyGrad" x1="70" y1="32" x2="70" y2="124" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#6b21a8"/>
+                  <stop offset="100%" stop-color="#312e81"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <!-- Speech Bubble -->
+          <div class="flex-1 w-full bg-slate-950/90 border border-rose-500/30 rounded-2xl p-4 sm:p-5 space-y-3 relative">
+            <p id="roastBoxText" class="text-base sm:text-lg font-extrabold text-amber-200 leading-snug min-h-[64px] flex items-center">
+              "Dekh raha hai Binod, kaise 5 minute bolke poora din Reels mein uda diya!"
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <button id="nextRoastBtn" class="flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs font-black bg-rose-600 hover:bg-rose-500 text-white shadow-lg shadow-rose-600/25 active:scale-95 transition">
+                Aur Maar 🔥
+              </button>
+              <button id="speakRoastBtn" class="px-3 py-2 rounded-xl text-xs font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-500/40">
+                🔊 Bol
+              </button>
+              <button id="copyRoastBtn" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">Copy</button>
+              <button id="waShareRoastBtn" class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600/25 hover:bg-emerald-600/40 text-emerald-200 border border-emerald-500/40">WhatsApp 📲</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slider Card -->
+      <section class="bg-slate-900/90 border border-slate-800 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-widest text-rose-400">Daily Brainrot Input</p>
+            <h2 class="text-lg sm:text-xl font-black text-white mt-0.5">Aaj kitni der Reels / Shorts scroll ki?</h2>
+          </div>
+          <span id="timeDisplay" class="text-3xl font-black bg-gradient-to-r from-amber-300 via-rose-400 to-fuchsia-400 bg-clip-text text-transparent">1 hr 30 min</span>
+        </div>
+
+        <div class="space-y-2">
+          <input id="minutesSlider" type="range" min="10" max="720" step="5" value="90" class="w-full" />
+          <div class="flex justify-between text-[11px] text-slate-500 font-medium">
+            <span>10m</span>
+            <span>3h (Cooked)</span>
+            <span>6h (Zombie)</span>
+            <span>12h (RIP)</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-800/80">
+          <div class="flex flex-wrap gap-2">
+            <button data-mins="15" class="quick-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700">15m</button>
+            <button data-mins="45" class="quick-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700">45m</button>
+            <button data-mins="90" class="quick-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700">1.5h</button>
+            <button data-mins="180" class="quick-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700">3h</button>
+            <button data-mins="360" class="quick-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700">6h</button>
+          </div>
+
+          <div class="flex items-center gap-2 text-xs">
+            <span class="text-slate-400">Pace:</span>
+            <select id="paceSelect" class="bg-slate-800 border border-slate-700 text-slate-100 rounded-xl px-3 py-1.5 focus:outline-none">
+              <option value="12">Fast (~12s/reel)</option>
+              <option value="20" selected>Normal (~20s/reel)</option>
+              <option value="35">Slow (~35s/reel)</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 Clean Sharp Stats -->
+      <section class="grid grid-cols-3 gap-2.5 sm:gap-4">
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-3.5 sm:p-4 space-y-1">
+          <p class="text-[11px] text-slate-400 font-medium">Reels</p>
+          <p id="reelsCount" class="text-xl sm:text-3xl font-black text-white">270</p>
+          <p class="text-[10px] text-slate-500">today</p>
+        </div>
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-3.5 sm:p-4 space-y-1">
+          <p class="text-[11px] text-slate-400 font-medium">Thumb Swipe</p>
+          <p id="thumbDist" class="text-xl sm:text-3xl font-black text-amber-300">13.5 m</p>
+          <p id="thumbYearly" class="text-[10px] text-slate-500">~4.9 km/yr</p>
+        </div>
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-3.5 sm:p-4 space-y-1">
+          <p class="text-[11px] text-slate-400 font-medium">Yearly Tax</p>
+          <p id="yearlyDays" class="text-xl sm:text-3xl font-black text-rose-400">22.8 d</p>
+          <p id="yearlyHours" class="text-[10px] text-slate-500">548 hrs/yr</p>
+        </div>
+      </section>
+
+      <!-- Bahana Lie Detector -->
+      <section class="bg-slate-900/80 border border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4">
+        <div>
+          <h3 class="text-base font-bold text-white flex items-center gap-2">
+            <i data-lucide="radar" class="w-4 h-4 text-fuchsia-400"></i>
+            Bahana Lie Detector
+          </h3>
+          <p class="text-xs text-slate-400 mt-0.5">Ullu ko batao, kis bahane se phone uthaya tha?</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button data-excuse="5min" class="excuse-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">Sirf 5 min break tha</button>
+          <button data-excuse="friend" class="excuse-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">Dost ne 1 reel bheji thi</button>
+          <button data-excuse="sleep" class="excuse-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">Neend nahi aa rahi thi</button>
+          <button data-excuse="research" class="excuse-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">Kaam / Research kar raha tha</button>
+          <button data-excuse="toilet" class="excuse-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">Washroom mein baitha tha</button>
+        </div>
+
+        <div id="excuseResult" class="hidden p-4 rounded-2xl bg-slate-950 border border-rose-500/30 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-rose-400 uppercase">Delusion Level</span>
+            <span id="excuseScore" class="text-sm font-black text-amber-300">98% Jhooth</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+            <div id="excuseBar" class="h-full bg-gradient-to-r from-amber-400 to-rose-500" style="width: 98%"></div>
+          </div>
+          <p id="excuseReply" class="text-xs sm:text-sm text-slate-200 font-medium pt-1"></p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== TAB 2: FRIEND BATTLE ==================== -->
+    <div id="tab-battle" class="tab-panel space-y-5">
+      <section class="bg-slate-900/90 border border-slate-800 rounded-3xl p-5 sm:p-6 space-y-5">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">1v1 Brainrot Clash</span>
+          <h2 class="text-xl font-black text-white mt-0.5">Who's More Cooked? ⚔️</h2>
+          <p class="text-xs text-slate-400">Apna aur dost ka daily scroll time daalo aur Battle Card download karo!</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-slate-950 border border-fuchsia-500/30 space-y-3">
+            <p class="text-xs font-bold text-fuchsia-400 uppercase">Player 1 (Aap)</p>
+            <input id="p1Name" type="text" maxlength="16" value="Main" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm font-bold text-white focus:outline-none" />
+            <div class="flex items-center gap-2">
+              <input id="p1Hours" type="number" min="0.1" max="16" step="0.5" value="2" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm font-bold text-white focus:outline-none" />
+              <span class="text-xs text-slate-400 whitespace-nowrap">hrs / day</span>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-950 border border-amber-500/30 space-y-3">
+            <p class="text-xs font-bold text-amber-400 uppercase">Player 2 (Dost)</p>
+            <input id="p2Name" type="text" maxlength="16" value="Dost" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm font-bold text-white focus:outline-none" />
+            <div class="flex items-center gap-2">
+              <input id="p2Hours" type="number" min="0.1" max="16" step="0.5" value="4.5" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm font-bold text-white focus:outline-none" />
+              <span class="text-xs text-slate-400 whitespace-nowrap">hrs / day</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl p-5 bg-gradient-to-br from-rose-950/80 via-slate-950 to-indigo-950 border border-rose-500/40 text-center space-y-2.5">
+          <p class="text-[11px] font-bold uppercase tracking-widest text-rose-400">ULLU KA FAISLA</p>
+          <p id="battleWinnerText" class="text-2xl font-black text-white">Dost is 125% MORE COOKED 💀</p>
+          <p id="battleSubText" class="text-xs sm:text-sm text-amber-200">Dost saal mein 68.4 din barbad karega vs aapke 30.4 din!</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button id="downloadBattleBtn" class="flex-1 py-3 px-4 rounded-xl text-xs font-black bg-gradient-to-r from-rose-600 to-fuchsia-600 text-white shadow-lg">Download Battle Card PNG ⚔️</button>
+          <button id="waBattleBtn" class="py-3 px-4 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white">Send to Dost 📲</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== TAB 3: SHAME CARDS ==================== -->
+    <div id="tab-shame" class="tab-panel space-y-5">
+
+      <!-- 9:16 Insta Story Card -->
+      <section class="bg-slate-900/90 border border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-fuchsia-400">9:16 Story Format</span>
+            <h2 class="text-xl font-black text-white mt-0.5">Insta Story Roast Card 📸</h2>
+          </div>
+          <button id="downloadWrappedBtn" class="px-4 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-fuchsia-600 via-rose-600 to-amber-500 text-white shadow-lg">
+            Download Story PNG
+          </button>
+        </div>
+
+        <div class="max-w-xs mx-auto rounded-3xl p-5 bg-gradient-to-b from-rose-950 via-slate-950 to-indigo-950 border border-rose-500/40 space-y-3 text-center">
+          <p class="text-[10px] font-black tracking-widest uppercase text-rose-400">DESI SAVAGE ULLU REPORT</p>
+          <p id="wrapTitle" class="text-xl font-black text-white">Mild Delusion 👀</p>
+          <div class="grid grid-cols-2 gap-2 text-left">
+            <div class="p-2.5 rounded-xl bg-white/5 border border-white/10">
+              <p class="text-[10px] text-slate-400">Daily Reels</p>
+              <p id="wrapReels" class="text-base font-black text-white">270</p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-white/5 border border-white/10">
+              <p class="text-[10px] text-slate-400">Yearly Days</p>
+              <p id="wrapDays" class="text-base font-black text-rose-400">22.8 d</p>
+            </div>
+          </div>
+          <p id="wrapQuote" class="text-xs italic text-amber-200">"Dekh raha hai Binod..."</p>
+        </div>
+      </section>
+
+      <!-- Dark Sarcastic Certificates -->
+      <section class="bg-slate-900/90 border border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Official Beizzati</span>
+          <h2 class="text-xl font-black text-white mt-0.5">Dark Sarcastic Certificate 🏆</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="certNameInput" type="text" maxlength="24" value="Ajhar" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white font-bold focus:outline-none" placeholder="Naam likho..." />
+          <select id="certTypeSelect" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white font-semibold focus:outline-none">
+            <option value="license">Official Brainrot License</option>
+            <option value="intern">Unpaid Intern at Meta &amp; YouTube</option>
+            <option value="athlete">National Thumb Marathon Gold Medalist</option>
+            <option value="zombie">Certified 3 AM Dopamine Zombie</option>
+          </select>
+        </div>
+
+        <div class="rounded-2xl p-5 bg-slate-950 border-2 border-amber-400/50 text-center space-y-2.5">
+          <p class="text-[10px] tracking-[0.22em] uppercase text-amber-300 font-bold">MINISTRY OF WASTED POTENTIAL</p>
+          <h3 id="certPreviewTitle" class="text-lg sm:text-xl font-black text-white">OFFICIAL BRAINROT LICENSE</h3>
+          <p id="certPreviewName" class="text-2xl font-black text-fuchsia-400">Ajhar</p>
+          <p id="certPreviewDesc" class="text-xs text-slate-300 max-w-md mx-auto">is legally permitted to scroll 270 Reels/day while pretending to be super busy.</p>
+          <p class="text-[10px] text-rose-400 font-bold pt-2 border-t border-white/10">SIGNED: DESI SAVAGE ULLU • NO REFUNDS ON TIME</p>
+        </div>
+
+        <button id="downloadCertBtn" class="w-full py-3 rounded-xl text-sm font-black bg-gradient-to-r from-amber-500 via-rose-500 to-fuchsia-600 text-white shadow-lg">
+          Download Certificate PNG 🏆
+        </button>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- Clean 3-Tab Bottom Nav -->
+  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-slate-950/95 backdrop-blur border-t border-slate-800">
+    <div class="max-w-4xl mx-auto grid grid-cols-3 h-16">
+      <button data-tab="roast" class="nav-tab flex flex-col items-center justify-center gap-1 text-rose-400 font-bold">
+        <i data-lucide="flame" class="w-5 h-5"></i>
+        <span class="text-[11px]">Ullu Roast</span>
+      </button>
+      <button data-tab="battle" class="nav-tab flex flex-col items-center justify-center gap-1 text-slate-400">
+        <i data-lucide="swords" class="w-5 h-5"></i>
+        <span class="text-[11px]">Battle</span>
+      </button>
+      <button data-tab="shame" class="nav-tab flex flex-col items-center justify-center gap-1 text-slate-400">
+        <i data-lucide="award" class="w-5 h-5"></i>
+        <span class="text-[11px]">Shame Card</span>
+      </button>
+    </div>
+  </nav>
+
+  <canvas id="exportCanvas" width="800" height="520" class="hidden"></canvas>
+  <canvas id="storyCanvas" width="1080" height="1920" class="hidden"></canvas>
+
+  <script>
+    const SWIPE_METERS = 0.05; // 5 cm per swipe
+
+    // 105+ Bollywood, Movies, Celebrity & Gen Z Dark Meme Roasts (NO COUNTER!)
+    const ROASTS = {
+      mild: [
+        "Babu Bhaiya bolte: 'Utha le re baba, mere ko nahi, iska phone utha le!'",
+        "Pushpa: 'Jhukega nahi saala' — par tera sar toh 90 degree phone pe jhuka hua hai.",
+        "Munna Bhaiya: 'Padhai likhai mein dhyan lagao IAS-YAS bano' — par nahi, Reels dekhni hai!",
+        "Dekh raha hai Binod? Kaise 'sirf 5 minute' bolke poora din nikal diya.",
+        "Rancho ne bola tha 'Excellence ke peeche bhago' — tu 'Wait for the end' ke peeche bhaag raha hai.",
+        "Chatur bhi tujhse kam ratta maarta tha jitna tu trending audio sunta hai.",
+        "Salman bhai ki gaadi se zyada fast tera thumb swipe karta hai.",
+        "Itna kam screen time? Tu pakka doosre phone pe dekh ke yahan sharif ban raha hai.",
+        "Wi-Fi band hote hi teri personality '404 Not Found' ho jati hogi.",
+        "Saved folder mein 500 gym videos hain, aur aaj tak ek baar bhi mat nahi bichhaya.",
+        "Motivate hone ke liye 2 ghante reels dekhna—yeh kaunsa naya scam hai?",
+        "Tere phone ki battery tere career se zyada mehnat kar rahi hai.",
+        "Khana thanda ho jata hai par tera scroll bina ruke chalta rehta hai.",
+        "Dost ne ek reel bheji thi, tune poora algorithm hi god le liya.",
+        "Aaj phir se Ambani ke ghar ki shadi aur logon ke Europe trip dekh kar din bita diya.",
+        "Kachori aur momos ki recipe save karke kya karega jab maggi bhi jala deta hai?",
+        "Subah uthte hi aankh khulne se pehle angootha Instagram khol deta hai.",
+        "Tera focus abhi 'Free Trial Expired' mode pe chal raha hai.",
+        "Bas 10 minute aur—yeh dialogue bolte-bolte 2 ghante gayab ho gaye.",
+        "Tere screen protector pe ab permanent swipe ki sadak ban chuki hogi.",
+        "Bore hone ka matlab sochna hota hai, tune usko bhi scroll mein badal diya.",
+        "Phir Hera Pheri ke Baburao jitna confusion hai tere life goals mein.",
+        "Aaj ka din bhi 'Kal se pakka sudhar jaunga' ki bhent chadh gaya.",
+        "Kam se kam un reels ko like to kar de jinki wajah se tera aaj barbaad hua.",
+        "Tujhe lagta hai tu chill kar raha hai, asal mein tu bas zindagi fast-forward kar raha hai.",
+        "Virat Kohli jitni fitness nahi chahiye, par kam se kam phone to rakh de haath se!",
+        "Teri aankhein bol rahi hain 'so ja', par angootha bol raha hai 'ek aur meme'.",
+        "Phone charge pe laga kar deewar ke paas khade hokar scroll karna alag hi tapasya hai."
+      ],
+      dark: [
+        "Animal movie ke Ranbir se zyada toxic tera aur tere phone ka relationship hai.",
+        "Tera attention span ab goldfish se bhi chhota hai—8 second mein bore ho jata hai.",
+        "Zuckerberg har mahine tere screen time ke bharose ek naya yacht kharidta hai.",
+        "Instagram tujhe dopamine mein salary de raha hai—cash ₹0, aur tu phir bhi loyal hai.",
+        "SRK ne kaha tha 'Kisi cheez ko shiddat se chaho' — tune 15-second ki reels ko chah liya.",
+        "Munna Bhaiya bolte: 'Bawal cheez hai be, poora dimaag hi khaali kar diya!'",
+        "Ambani ji bhi soch rahe honge ki itna sasta data dekar galti kar di kya?",
+        "Tu user nahi hai bhai, tu Meta ka bina salary wala unpaid intern hai.",
+        "Algorithm ko tere maa-baap se zyada pata hai tu raat ko kitne baje rota aur jaagta hai.",
+        "Apne sapnon ko 'baad mein' bolkar tu roz dusron ke sapnon ko views de raha hai.",
+        "3 AM pe funny memes par hasna aur subah apni zindagi par rona—peak routine!",
+        "Tere dost aage nikal rahe hain aur tu abhi tak 'Part 2 in pinned comment' dhoondh raha hai.",
+        "Tere phone ne jitni duniya dekhi hai, tune uska 1% bhi real life mein nahi dekha.",
+        "Tu zindagi mein kuch bada karne aaya tha, aur ab 'POV' videos par ladai padh raha hai.",
+        "Teri gallery mein 100 motivational quotes hain, par screen time dekh kar phone khud sharma jaye.",
+        "Kabir Singh bhi itna obsessed nahi tha jitna tu us 'For You' page se hai.",
+        "Jab tu phone rakhta hai to 5 second mein phir kyun utha leta hai? Muscle memory hai kya?",
+        "Tu akela nahi hai—tere saath tere phone ki blue light bhi teri neend kha rahi hai.",
+        "Aaj phir se 15-second ke videos ne tere 3 ghante chura liye aur tujhe khabar bhi nahi.",
+        "Tera brain ab silent kamre mein 2 minute bhi nahi baith sakta—turant dopamine chahiye.",
+        "Har raat 'kal se life fix karunga' bolna ab tera sabse bada stand-up comedy show hai.",
+        "Tu anxiety bhulane ke liye scroll karta hai, aur baad mein aur zyada regret hota hai.",
+        "Aaj tune jitni reels dekhi hain, utne logon ka toh poora shehar nahi hota.",
+        "Tere phone ka Face ID bhi ab tujhe dark circles ke bina pehchan nahi pata hoga.",
+        "Tu khud ko 'busy' bolta hai, jabki tera poora din 9:16 screen mein qaid hai.",
+        "Salman bhai ki movies mein jitna logic nahi hota, usse kam logic tere daily routine mein hai.",
+        "Tu reels par 'Us bhai us' likhta rehta hai, par real life mein koi saath nahi khada.",
+        "3 Idiots ke Virus kehte: 'Life is a race' — aur tu race chhod kar audience mein baitha hai.",
+        "Bhai tu entertainment nahi dhoondh raha, tu bas apne dimaag ko sunn kar raha hai.",
+        "Tera screen time dekh kar toh Circuit bhi bole: 'Bhai, isko thoda bahar ghumaa ke la!'"
+      ],
+      nomercy: [
+        "Bhai tu insaan nahi, ab Meta ke server ka ek zinda battery cell ban chuka hai.",
+        "Mirzapur ka Kaleen Bhaiya bhi bole: 'Isse badi barbad zindagi humne nahi dekhi.'",
+        "Tera career, teri neend aur teri aankhein—teeno ne aaj milkar resign kar diya hai.",
+        "Teri kabr par bhi likha hoga: 'Wait for the twist at the end (no twist came)'.",
+        "Tu itna cooked hai ki abhi phone chheen lein to tu kamre ki deewar scroll karne lagega.",
+        "Gharwalon ko lagta hai beta bada aadmi banega, aur beta yahan 'Cat memes 2026' save kar raha hai.",
+        "Teri zindagi mein itna sannata hai ki reel ka background music hi tera emotional support hai.",
+        "6+ ghante?! Bhai tu phone chala raha hai ya phone ne tujhe apna pet bana liya hai?",
+        "Agar scrolling Olympic sport hota, to tu Gold jeet kar bhi berozgar hi rehta.",
+        "Tere dimaag ke neurons ab sirf 1.5x speed aur Subway Surfers gameplay ke saath kaam karte hain.",
+        "Tu 'main character' banne chala tha, aur algorithm ka sabse sasta NPC ban kar reh gaya.",
+        "Duniya AI se replace ho rahi hai aur tu abhi tak 'Tag your bestie' wale comments padh raha hai.",
+        "Tujhse zyada productive to wo makkhi hai jo kamre mein bina matlab ud rahi hai.",
+        "Tu khud ko 'night owl' bolta hai, par sach yeh hai ki tu bas ek confused zombie hai.",
+        "Pushpa kehte 'Main jhukega nahi' — par tera future scroll karte-karte poora jhuk gaya.",
+        "Tere angoothe mein 6-pack abs aa gaye hain, par zindagi mein ek bhi kaam ka skill nahi aaya.",
+        "Phone charge par laga kar bistar ke kone mein chipakna—bhai yeh kaunsi prajati hai?",
+        "Teri aakhri saans bhi shayad kisi cringe transition reel ko dekhte hue niklegi.",
+        "Tu itna vella hai ki tujhe ab beech mein aane wale ads bhi interesting lagne lage hain.",
+        "Tere dost shaadi/job kar rahe hain aur tu abhi tak 'Kacha Badam' type trends dekh raha hai.",
+        "Dimaag ka CPU 100% full ho gaya hai par output ekdum zero hai—Babu Bhaiya bhi haath jod lein.",
+        "Agar tujhe ₹1 bhi milta har swipe par, tab bhi teri aankhon ka nuksan poora nahi hota.",
+        "Tu 'Dopamine Detox' wali reel dekh kar bhi aage scroll kar jata hai—irony ne khudkushi kar li!",
+        "Tera future dekh kar astrologer ne bhi bola: 'Pehle screen time kam kar, phir kundli dekhunga.'",
+        "Panchayat ke Sachiv ji bhi bol dein: 'Humse na ho payega bhai, iska phone phek do!'",
+        "KGF ke Rocky bhai kehte 'Violence, violence' — par tu khud apne time ka sabse bada dushman hai.",
+        "Bas kar bhai, ab phone ki screen bhi bol rahi hai: 'Mujhe chhod de, main thak gayi hun!'",
+        "Tu 'Hera Pheri' ke Raju se zyada schemes sochta hai aur ek bhi execute nahi karta.",
+        "Raat 3 baje tera chehra dekh kar bhoot bhi bole: 'Bhai tu jaag raha hai to main baad mein aata hun.'",
+        "Congratulations! Tujhe officially 'Zero Productivity, 100% Brainrot' ka National Award milta hai."
+      ]
+    };
+
+    const EXCUSES = {
+      '5min': { score: '96% Jhooth', pct: 96, reply: 'Duniya ka sabse bada scam: "Sirf 5 min". Uske baad seedha 2 ghante gayab!' },
+      'friend': { score: '93% Delusion', pct: 93, reply: 'Dost ne 1 reel bheji thi, baaki ki 300 reels kya bhoot ne chalayi?' },
+      'sleep': { score: '99% Trap', pct: 99, reply: 'Neend laane ke liye phone uthaya aur neend ka hi murder kar diya. Genius!' },
+      'research': { score: '100% Topi', pct: 100, reply: 'Haan bhai, kachori aur dance transition dekhna bohot zaroori PhD research hai!' },
+      'toilet': { score: '91% Classic', pct: 91, reply: 'Washroom mein 5 min ka kaam tha, par pair sunn hone tak 40 min baitha raha!' }
+    };
+
+    const state = {
+      minutes: 90,
+      paceSec: 20,
+      mode: 'dark',
+      lastIndex: -1,
+      currentRoast: ROASTS.dark[0]
+    };
+
+    const el = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const t = el('toast');
+      el('toastText').textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    function formatDuration(mins) {
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      if (h === 0) return `${m} min`;
+      if (m === 0) return `${h} hr`;
+      return `${h} hr ${m} min`;
+    }
+
+    function getRankInfo(mins) {
+      if (mins <= 45) return { label: 'Suspiciously Sharif 😇', pillClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' };
+      if (mins <= 150) return { label: 'Mild Delusion 👀', pillClass: 'bg-sky-500/15 text-sky-300 border-sky-500/30' };
+      if (mins <= 270) return { label: 'Thumb Athlete 🏃‍♂️', pillClass: 'bg-amber-500/15 text-amber-300 border-amber-500/30' };
+      if (mins <= 360) return { label: "Algorithm's Intern 🤡", pillClass: 'bg-rose-500/15 text-rose-300 border-rose-500/30' };
+      return { label: 'Certified Zombie 🧟', pillClass: 'bg-fuchsia-500/20 text-fuchsia-300 border-fuchsia-500/40' };
+    }
+
+    function pickRandomRoast() {
+      const list = ROASTS[state.mode];
+      let nextIdx = Math.floor(Math.random() * list.length);
+      if (list.length > 1 && nextIdx === state.lastIndex) {
+        nextIdx = (nextIdx + 1) % list.length;
+      }
+      state.lastIndex = nextIdx;
+      state.currentRoast = list[nextIdx];
+    }
+
+    function updateUlluMood(mins) {
+      const mascot = el('ulluMascot');
+      const horns = el('ulluHorns');
+      const normal = el('eyesNormal');
+      const shades = el('eyesShades');
+      const laser = el('eyesLaser');
+
+      if (mins <= 45) {
+        mascot.className = 'cursor-pointer select-none shrink-0 ullu-idle';
+        horns.setAttribute('opacity', '0');
+        normal.setAttribute('opacity', '1');
+        shades.setAttribute('opacity', '0');
+        laser.setAttribute('opacity', '0');
+      } else if (mins <= 240) {
+        mascot.className = 'cursor-pointer select-none shrink-0 ullu-idle';
+        horns.setAttribute('opacity', '0');
+        normal.setAttribute('opacity', '0');
+        shades.setAttribute('opacity', '1');
+        laser.setAttribute('opacity', '0');
+      } else {
+        mascot.className = 'cursor-pointer select-none shrink-0 ullu-angry';
+        horns.setAttribute('opacity', '1');
+        normal.setAttribute('opacity', '0');
+        shades.setAttribute('opacity', '0');
+        laser.setAttribute('opacity', '1');
+      }
+    }
+
+    function computeMetrics(mins = state.minutes) {
+      const totalSec = mins * 60;
+      const reels = Math.round(totalSec / state.paceSec);
+      const metersNum = reels * SWIPE_METERS;
+      const meters = metersNum.toFixed(1);
+      const yearlyKm = ((metersNum * 365) / 1000).toFixed(1);
+      const yearlyHours = Math.round((mins * 365) / 60);
+      const yearlyDays = ((mins * 365) / (60 * 24)).toFixed(1);
+      return { mins, reels, metersNum, meters, yearlyKm, yearlyHours, yearlyDays };
+    }
+
+    function renderAll() {
+      const m = computeMetrics();
+      const rank = getRankInfo(m.mins);
+
+      el('timeDisplay').textContent = formatDuration(m.mins);
+      el('rankPill').textContent = rank.label;
+      el('rankPill').className = `px-3 py-1 rounded-full text-xs font-bold border truncate max-w-[190px] ${rank.pillClass}`;
+
+      el('reelsCount').textContent = m.reels.toLocaleString('en-IN');
+      el('thumbDist').textContent = `${m.meters} m`;
+      el('thumbYearly').textContent = `~${m.yearlyKm} km/yr`;
+      el('yearlyDays').textContent = `${m.yearlyDays} d`;
+      el('yearlyHours').textContent = `${m.yearlyHours.toLocaleString('en-IN')} hrs/yr`;
+
+      el('roastBoxText').textContent = `"${state.currentRoast}"`;
+      updateUlluMood(m.mins);
+
+      document.querySelectorAll('.quick-btn').forEach((btn) => {
+        const bMins = Number(btn.getAttribute('data-mins'));
+        btn.className = bMins === m.mins
+          ? 'quick-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-600/30 text-rose-200 border border-rose-500/60 transition'
+          : 'quick-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition';
+      });
+
+      document.querySelectorAll('.mode-btn').forEach((btn) => {
+        const bm = btn.getAttribute('data-mode');
+        btn.className = bm === state.mode
+          ? 'mode-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-600 text-white'
+          : 'mode-btn px-2.5 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-white';
+      });
+
+      el('wrapTitle').textContent = rank.label;
+      el('wrapReels').textContent = m.reels.toLocaleString('en-IN');
+      el('wrapDays').textContent = `${m.yearlyDays} d`;
+      el('wrapQuote').textContent = `"${state.currentRoast}"`;
+      renderCertPreview(m);
+    }
+
+    function triggerRoastPop() {
+      const u = el('ulluMascot');
+      u.classList.add('ullu-pop');
+      setTimeout(() => u.classList.remove('ullu-pop'), 150);
+      pickRandomRoast();
+      renderAll();
+    }
+
+    function renderBattle() {
+      const p1 = el('p1Name').value.trim() || 'Player 1';
+      const p2 = el('p2Name').value.trim() || 'Player 2';
+      const h1 = Math.max(0.1, Number(el('p1Hours').value) || 0.1);
+      const h2 = Math.max(0.1, Number(el('p2Hours').value) || 0.1);
+
+      const d1 = ((h1 * 365) / 24).toFixed(1);
+      const d2 = ((h2 * 365) / 24).toFixed(1);
+
+      if (Math.abs(h1 - h2) < 0.05) {
+        el('battleWinnerText').textContent = `${p1} & ${p2} — DONO BARABAR COOKED 🤝`;
+        el('battleSubText').textContent = `Dono saal ke ${d1} din sirf scrolling mein uda rahe hain!`;
+        return { p1, p2, h1, h2, d1, d2 };
+      }
+
+      const winner = h1 > h2 ? p1 : p2;
+      const loser = h1 > h2 ? p2 : p1;
+      const hi = Math.max(h1, h2);
+      const lo = Math.min(h1, h2);
+      const pct = Math.round(((hi - lo) / lo) * 100);
+
+      el('battleWinnerText').textContent = `${winner} is ${pct}% MORE COOKED 💀`;
+      el('battleSubText').textContent = `${winner}: ${Math.max(d1, d2)} days/yr vs ${loser}: ${Math.min(d1, d2)} days/yr`;
+      return { p1, p2, h1, h2, d1, d2 };
+    }
+
+    function getCertDetails(m) {
+      const name = el('certNameInput').value.trim() || 'Desi Scroller';
+      const type = el('certTypeSelect').value;
+      const map = {
+        license: { title: 'OFFICIAL BRAINROT LICENSE', desc: `is legally permitted to scroll ${m.reels.toLocaleString('en-IN')} Reels/day while pretending to be super busy.` },
+        intern: { title: 'UNPAID INTERN AT META & YOUTUBE', desc: `proudly donated ${formatDuration(m.mins)} today for ₹0 salary and peak dopamine addiction.` },
+        athlete: { title: 'NATIONAL THUMB MARATHON GOLD MEDALIST', desc: `completed ${m.meters}m of intense vertical thumb cardio without leaving the bed.` },
+        zombie: { title: 'CERTIFIED 3 AM DOPAMINE ZOMBIE', desc: `officially sacrificed ${m.yearlyDays} days/year to watch strangers dance on the internet.` }
+      };
+      return { name, ...map[type] };
+    }
+
+    function renderCertPreview(m = computeMetrics()) {
+      const c = getCertDetails(m);
+      el('certPreviewTitle').textContent = c.title;
+      el('certPreviewName').textContent = c.name;
+      el('certPreviewDesc').textContent = c.desc;
+    }
+
+    // Events
+    document.querySelectorAll('.nav-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+        el(`tab-${target}`).classList.add('active');
+        document.querySelectorAll('.nav-tab').forEach((b) => {
+          b.className = b === btn
+            ? 'nav-tab flex flex-col items-center justify-center gap-1 text-rose-400 font-bold'
+            : 'nav-tab flex flex-col items-center justify-center gap-1 text-slate-400';
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    el('minutesSlider').addEventListener('input', (e) => { state.minutes = Number(e.target.value); renderAll(); });
+    el('paceSelect').addEventListener('change', (e) => { state.paceSec = Number(e.target.value); renderAll(); });
+    document.querySelectorAll('.quick-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.minutes = Number(btn.getAttribute('data-mins'));
+        el('minutesSlider').value = state.minutes;
+        triggerRoastPop();
+      });
+    });
+
+    document.querySelectorAll('.mode-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.mode = btn.getAttribute('data-mode');
+        triggerRoastPop();
+      });
+    });
+
+    el('nextRoastBtn').addEventListener('click', triggerRoastPop);
+    el('ulluMascot').addEventListener('click', triggerRoastPop);
+
+    el('speakRoastBtn').addEventListener('click', () => {
+      if (!('speechSynthesis' in window)) {
+        showToast('Voice supported nahi hai is browser mein');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(state.currentRoast);
+      utter.lang = 'hi-IN';
+      utter.rate = 1.05;
+      utter.pitch = 1.1;
+      window.speechSynthesis.speak(utter);
+    });
+
+    document.querySelectorAll('.excuse-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const ex = EXCUSES[btn.getAttribute('data-excuse')];
+        el('excuseResult').classList.remove('hidden');
+        el('excuseScore').textContent = ex.score;
+        el('excuseBar').style.width = `${ex.pct}%`;
+        el('excuseReply').textContent = ex.reply;
+      });
+    });
+
+    ['p1Name', 'p2Name', 'p1Hours', 'p2Hours'].forEach((id) => el(id).addEventListener('input', renderBattle));
+    el('certNameInput').addEventListener('input', () => renderCertPreview());
+    el('certTypeSelect').addEventListener('change', () => renderCertPreview());
+
+    function copyText(txt, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast(msg)).catch(() => fallbackCopy(txt, msg));
+      } else fallbackCopy(txt, msg);
+    }
+    function fallbackCopy(txt, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta);
+      showToast(msg);
+    }
+
+    el('copyRoastBtn').addEventListener('click', () => copyText(`"${state.currentRoast}" — Desi Savage Ullu (Scroll Tax) 🦉🔥`, 'Roast copied!'));
+    el('waShareRoastBtn').addEventListener('click', () => {
+      const m = computeMetrics();
+      const txt = `🦉 Desi Savage Ullu (Scroll Tax):\nAaj ${formatDuration(m.mins)} = ${m.reels} Reels (${m.meters}m swipe)!\n"${state.currentRoast}"`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
+    });
+    el('waBattleBtn').addEventListener('click', () => {
+      const txt = `⚔️ Scroll Tax 1v1 Battle:\n${el('battleWinnerText').textContent}\n${el('battleSubText').textContent}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
+    });
+
+    function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(' ');
+      let line = '';
+      let currY = y;
+      for (let n = 0; n < words.length; n++) {
+        const testLine = line + words[n] + ' ';
+        if (ctx.measureText(testLine).width > maxWidth && n > 0) {
+          ctx.fillText(line, x, currY);
+          line = words[n] + ' ';
+          currY += lineHeight;
+        } else line = testLine;
+      }
+      ctx.fillText(line, x, currY);
+    }
+
+    el('downloadBattleBtn').addEventListener('click', () => {
+      const b = renderBattle();
+      const canvas = el('exportCanvas');
+      const ctx = canvas.getContext('2d');
+      const grad = ctx.createLinearGradient(0, 0, 800, 520);
+      grad.addColorStop(0, '#4c0519'); grad.addColorStop(0.5, '#020617'); grad.addColorStop(1, '#1e1b4b');
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, 800, 520);
+      ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 5; ctx.strokeRect(20, 20, 760, 480);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#fda4af'; ctx.font = 'bold 20px Inter, sans-serif';
+      ctx.fillText('SCROLL TAX • 1v1 BRAINROT BATTLE', 400, 78);
+      ctx.fillStyle = '#ffffff'; ctx.font = '900 36px Inter, sans-serif';
+      ctx.fillText(`${b.p1} (${b.h1}h)  VS  ${b.p2} (${b.h2}h)`, 400, 165);
+
+      ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.fillRect(60, 215, 680, 150);
+      ctx.fillStyle = '#fde047'; ctx.font = '900 30px Inter, sans-serif';
+      ctx.fillText(el('battleWinnerText').textContent, 400, 280);
+      ctx.fillStyle = '#e2e8f0'; ctx.font = '20px Inter, sans-serif';
+      ctx.fillText(el('battleSubText').textContent, 400, 330);
+
+      ctx.fillStyle = '#94a3b8'; ctx.font = '18px Inter, sans-serif';
+      ctx.fillText('Desi Savage Ullu • Scroll Tax App', 400, 455);
+      ctx.textAlign = 'left';
+
+      const link = document.createElement('a');
+      link.download = 'scroll-tax-battle.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('Battle Card PNG saved! ⚔️');
+    });
+
+    el('downloadWrappedBtn').addEventListener('click', () => {
+      const m = computeMetrics();
+      const rank = getRankInfo(m.mins);
+      const canvas = el('storyCanvas');
+      const ctx = canvas.getContext('2d');
+      const grad = ctx.createLinearGradient(0, 0, 1080, 1920);
+      grad.addColorStop(0, '#4c0519'); grad.addColorStop(0.5, '#020617'); grad.addColorStop(1, '#1e1b4b');
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 1920);
+      ctx.strokeStyle = 'rgba(244,63,94,0.6)'; ctx.lineWidth = 8; ctx.strokeRect(48, 48, 984, 1824);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#fda4af'; ctx.font = 'bold 34px Inter, sans-serif';
+      ctx.fillText('DESI SAVAGE ULLU REPORT', 540, 210);
+      ctx.fillStyle = '#ffffff'; ctx.font = '900 58px Inter, sans-serif';
+      ctx.fillText(rank.label, 540, 330);
+
+      ctx.fillStyle = '#fde68a'; ctx.font = 'bold 44px Inter, sans-serif';
+      ctx.fillText(`${m.reels.toLocaleString('en-IN')} Reels/day  •  ${m.meters} m swipe`, 540, 610);
+      ctx.fillStyle = '#fb7185'; ctx.font = '900 96px Inter, sans-serif';
+      ctx.fillText(`${m.yearlyDays} DAYS/YR`, 540, 770);
+      ctx.fillStyle = '#cbd5e1'; ctx.font = '34px Inter, sans-serif';
+      ctx.fillText(`Thumb Travel: ${m.yearlyKm} km/year (@ 5cm/swipe)`, 540, 870);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.07)'; ctx.fillRect(90, 1040, 900, 380);
+      ctx.fillStyle = '#fde68a'; ctx.font = '700 36px Inter, sans-serif';
+      drawWrappedText(ctx, `"${state.currentRoast}"`, 540, 1150, 800, 52);
+
+      ctx.fillStyle = '#94a3b8'; ctx.font = '28px Inter, sans-serif';
+      ctx.fillText('Scroll Tax App • Desi Savage Ullu', 540, 1740);
+      ctx.textAlign = 'left';
+
+      const link = document.createElement('a');
+      link.download = 'scroll-tax-story.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('Story PNG saved! 📸');
+    });
+
+    el('downloadCertBtn').addEventListener('click', () => {
+      const m = computeMetrics();
+      const c = getCertDetails(m);
+      const canvas = el('exportCanvas');
+      const ctx = canvas.getContext('2d');
+      const grad = ctx.createLinearGradient(0, 0, 800, 520);
+      grad.addColorStop(0, '#020617'); grad.addColorStop(0.5, '#1e1b4b'); grad.addColorStop(1, '#020617');
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, 800, 520);
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 6; ctx.strokeRect(24, 24, 752, 472);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#fcd34d'; ctx.font = 'bold 16px Inter, sans-serif';
+      ctx.fillText('MINISTRY OF WASTED POTENTIAL', 400, 80);
+      ctx.fillStyle = '#ffffff'; ctx.font = '900 26px Inter, sans-serif';
+      ctx.fillText(c.title, 400, 130);
+      ctx.fillStyle = '#94a3b8'; ctx.font = '18px Inter, sans-serif';
+      ctx.fillText('This officially certifies that', 400, 185);
+      ctx.fillStyle = '#f472b6'; ctx.font = '900 44px Inter, sans-serif';
+      ctx.fillText(c.name, 400, 248);
+      ctx.fillStyle = '#e2e8f0'; ctx.font = '20px Inter, sans-serif';
+      drawWrappedText(ctx, c.desc, 400, 308, 640, 30);
+
+      ctx.fillStyle = '#fda4af'; ctx.font = 'bold 17px Inter, sans-serif';
+      ctx.fillText('SIGNED: DESI SAVAGE ULLU  •  NO REFUNDS ON TIME', 400, 445);
+      ctx.textAlign = 'left';
+
+      const link = document.createElement('a');
+      link.download = 'scroll-tax-certificate.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('Certificate PNG saved! 🏆');
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      pickRandomRoast();
+      renderAll();
+      renderBattle();
+      if (window.lucide) lucide.createIcons();
+    });
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
