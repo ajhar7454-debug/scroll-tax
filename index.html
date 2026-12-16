@@ -293,8 +293,8 @@
       const mins = state.minutes;
       const totalSec = mins * 60;
       const reels = Math.round(totalSec / state.paceSec);
-      const meters = (reels * 0.12).toFixed(1); // ~12cm per swipe
-      const yearlyKm = ((reels * 0.12 * 365) / 1000).toFixed(1);
+      const meters = (reels * 0.05).toFixed(1); // ~5cm per swipe
+      const yearlyKm = ((reels * 0.05 * 365) / 1000).toFixed(1);
       const yearlyDays = ((mins * 365) / (60 * 24)).toFixed(1);
       const kcal = Math.max(2, Math.round(reels * 0.2));
 
