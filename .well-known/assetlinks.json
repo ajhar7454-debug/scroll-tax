@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.ajhar7454_debug.twa",
+    "sha256_cert_fingerprints": ["6B:CF:94:5D:24:D0:50:42:A5:02:F9:69:48:B8:C3:3E:35:83:BC:DC:CE:CE:2E:17:F2:31:C4:D7:2E:AE:26:72"]
+  }
+}]
