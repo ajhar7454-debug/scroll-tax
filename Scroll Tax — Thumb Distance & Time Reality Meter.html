@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#020617" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-512.png" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
+  <title>Scroll Tax — Thumb Distance &amp; Time Reality Meter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10b981 0%, #f59e0b 50%, #ef4444 100%);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 3px solid #6366f1;
+      margin-top: -7px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-fuchsia-500/30">
+  <!-- Header -->
+  <header class="border-b border-slate-800/80 bg-slate-950/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-fuchsia-500 via-rose-500 to-amber-500 flex items-center justify-center shadow-lg shadow-rose-500/20">
+          <i data-lucide="flame" class="w-5 h-5 text-white"></i>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">Scroll Tax</h1>
+          <p class="text-xs text-slate-400 hidden sm:block">Thumb Distance &amp; Time Reality Meter</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span id="rankPill" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+          Thumb Athlete 🏃‍♂️
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+    <!-- Toast -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white shadow-2xl flex items-center gap-2">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+      <span id="toastText">Saved!</span>
+    </div>
+
+    <!-- Top Interactive Control Card -->
+    <section class="bg-slate-900/90 border border-slate-800 rounded-3xl p-5 sm:p-7 shadow-2xl space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-fuchsia-400">Aaj ka sach batao</p>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">Aaj kitni der Reels / Shorts scroll ki?</h2>
+        </div>
+        <div class="text-left sm:text-right">
+          <span id="timeDisplay" class="text-3xl sm:text-4xl font-black bg-gradient-to-r from-amber-300 via-rose-400 to-fuchsia-400 bg-clip-text text-transparent">1 hr 30 min</span>
+          <p id="roastSubtext" class="text-xs text-slate-400 mt-0.5">Algorithm khush hai aapse 👀</p>
+        </div>
+      </div>
+
+      <!-- Main Slider -->
+      <div class="space-y-3">
+        <input id="minutesSlider" type="range" min="10" max="360" step="5" value="90" class="w-full" />
+        <div class="flex justify-between text-[11px] text-slate-500 font-medium">
+          <span>10 min (Sharif)</span>
+          <span>1.5 hrs</span>
+          <span>3 hrs</span>
+          <span>6 hrs (Full Zombie)</span>
+        </div>
+      </div>
+
+      <!-- Quick Presets + Reel Pace -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-2 border-t border-slate-800/80">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs text-slate-400 mr-1">Quick select:</span>
+          <button type="button" data-mins="20" class="quick-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">20 min</button>
+          <button type="button" data-mins="60" class="quick-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">1 hr</button>
+          <button type="button" data-mins="90" class="quick-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600/30 text-indigo-200 border border-indigo-500/50 transition">1.5 hrs</button>
+          <button type="button" data-mins="180" class="quick-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">3 hrs</button>
+          <button type="button" data-mins="300" class="quick-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">5 hrs</button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-slate-400">Scroll speed:</span>
+          <select id="paceSelect" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-200 outline-none focus:border-indigo-500">
+            <option value="12">Fast (~12 sec/reel)</option>
+            <option value="20" selected>Normal (~20 sec/reel)</option>
+            <option value="35">Slow (~35 sec/reel)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Big Reality Stat Cards -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 space-y-1">
+        <div class="flex items-center justify-between text-slate-400">
+          <span class="text-xs font-medium">Reels Watched</span>
+          <i data-lucide="smartphone" class="w-4 h-4 text-fuchsia-400"></i>
+        </div>
+        <p id="reelsCount" class="text-2xl sm:text-3xl font-black text-white">270</p>
+        <p class="text-[11px] text-slate-400">alag-alag logon ki life</p>
+      </div>
+
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 space-y-1">
+        <div class="flex items-center justify-between text-slate-400">
+          <span class="text-xs font-medium">Thumb Distance</span>
+          <i data-lucide="move-vertical" class="w-4 h-4 text-amber-400"></i>
+        </div>
+        <p id="thumbDist" class="text-2xl sm:text-3xl font-black text-white">32.4 m</p>
+        <p id="thumbYearly" class="text-[11px] text-slate-400">~11.8 km / year swipe</p>
+      </div>
+
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 space-y-1">
+        <div class="flex items-center justify-between text-slate-400">
+          <span class="text-xs font-medium">Yearly Tax</span>
+          <i data-lucide="calendar-clock" class="w-4 h-4 text-rose-400"></i>
+        </div>
+        <p id="yearlyDays" class="text-2xl sm:text-3xl font-black text-white">22.8 days</p>
+        <p class="text-[11px] text-slate-400">poora 24-hr din / saal</p>
+      </div>
+
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 space-y-1">
+        <div class="flex items-center justify-between text-slate-400">
+          <span class="text-xs font-medium">Dopamine Burn</span>
+          <i data-lucide="zap" class="w-4 h-4 text-cyan-400"></i>
+        </div>
+        <p id="caloriesBurn" class="text-2xl sm:text-3xl font-black text-white">~54 kcal</p>
+        <p class="text-[11px] text-slate-400">sirf angoothe ki mehnat</p>
+      </div>
+    </section>
+
+    <!-- Middle Grid: What You Could Have Done + Shareable Card -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Left: Opportunity Cost ("Itni Der Mein Kya Ho Sakta Tha?") -->
+      <section class="lg:col-span-7 bg-slate-900/90 border border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-white">Itni der mein kya ho sakta tha?</h3>
+            <p class="text-xs text-slate-400">Same time ka real-life comparison</p>
+          </div>
+          <button id="logTodayBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-lg shadow-emerald-600/20 transition">
+            <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+            <span>Log Today</span>
+          </button>
+        </div>
+
+        <div id="equivList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+        <!-- 7-Day Local Tracker -->
+        <div class="pt-4 border-t border-slate-800 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Your Recent Scroll Log</h4>
+            <button id="clearLogBtn" type="button" class="text-xs text-slate-500 hover:text-slate-300">Reset Log</button>
+          </div>
+          <div id="logChart" class="flex items-end gap-2 h-24 pt-2"></div>
+        </div>
+      </section>
+
+      <!-- Right: Shareable Reality Card -->
+      <section class="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-3xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
+        <div class="space-y-3">
+          <h3 class="text-base font-bold text-white flex items-center gap-2">
+            <i data-lucide="share-2" class="w-4 h-4 text-fuchsia-400"></i>
+            Shareable Reality Card
+          </h3>
+
+          <!-- Visual Card Preview -->
+          <div id="shareCardPreview" class="rounded-2xl p-5 bg-gradient-to-br from-indigo-950 via-slate-900 to-fuchsia-950 border border-fuchsia-500/30 space-y-4 shadow-inner">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-widest text-fuchsia-300">SCROLL TAX RECEIPT</span>
+              <span id="cardRank" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white/10 text-white">Thumb Athlete 🏃‍♂️</span>
+            </div>
+            <div>
+              <p class="text-xs text-slate-300">Aaj maine scroll kiya:</p>
+              <p id="cardBigStat" class="text-3xl font-black text-white mt-0.5">270 Reels (32.4 m)</p>
+            </div>
+            <p id="cardRoast" class="text-xs text-slate-200 leading-relaxed bg-black/25 p-3 rounded-xl border border-white/10">
+              "Itni der mein 45 pushups aur 2 book chapters khatam ho jaate!"
+            </p>
+            <div class="flex items-center justify-between text-[11px] text-slate-400 pt-1">
+              <span>Yearly Tax: <strong id="cardYearly" class="text-amber-300">22.8 days</strong></span>
+              <span>scrolltax.app</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex gap-2.5">
+          <button id="copyCardBtn" type="button" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold border border-slate-700 transition">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Copy Text</span>
+          </button>
+          <button id="downloadPngBtn" type="button" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-fuchsia-600 to-indigo-600 hover:from-fuchsia-500 hover:to-indigo-500 text-white text-xs font-semibold shadow-lg transition">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Save Card PNG</span>
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <canvas id="exportCanvas" width="800" height="520" class="hidden"></canvas>
+
+  <script>
+    const el = (id) => document.getElementById(id);
+
+    let state = {
+      minutes: 90,
+      paceSec: 20,
+      logs: []
+    };
+
+    try {
+      const saved = localStorage.getItem('scroll_tax_logs');
+      if (saved) state.logs = JSON.parse(saved);
+    } catch (e) {}
+
+    function showToast(msg) {
+      el('toastText').textContent = msg;
+      el('toast').classList.remove('hidden');
+      setTimeout(() => el('toast').classList.add('hidden'), 2400);
+    }
+
+    function formatDuration(mins) {
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      if (h === 0) return `${m} min`;
+      if (m === 0) return `${h} hr${h > 1 ? 's' : ''}`;
+      return `${h} hr ${m} min`;
+    }
+
+    function getRankInfo(mins) {
+      if (mins <= 30) {
+        return {
+          label: 'Zen Master 🧘',
+          sub: 'Control mein hai sab! Respect.',
+          pillClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+          roast: 'Bas 20-30 min? Aap toh asli Monk mode mein ho!'
+        };
+      }
+      if (mins <= 90) {
+        return {
+          label: 'Casual Scroller 👀',
+          sub: 'Theek hai, par dhyan rakhna time nikal raha hai.',
+          pillClass: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
+          roast: 'Thoda aur control karoge toh mahine ke 15+ ghante bach jayenge!'
+        };
+      }
+      if (mins <= 180) {
+        return {
+          label: 'Thumb Athlete 🏃‍♂️',
+          sub: 'Angoothe ne aaj marathon daud li!',
+          pillClass: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+          roast: 'Itni der mein ek poori movie ya 2 book chapters khatam ho jaate!'
+        };
+      }
+      return {
+        label: "Algorithm's Employee 😂",
+        sub: 'Instagram/YouTube aapko salary nahi de raha bhai!',
+        pillClass: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+        roast: 'Bhai bas kar! Phone rakh de aur thodi taazi hawa kha le.'
+      };
+    }
+
+    function computeMetrics() {
+      const mins = state.minutes;
+      const totalSec = mins * 60;
+      const reels = Math.round(totalSec / state.paceSec);
+      const meters = (reels * 0.12).toFixed(1); // ~12cm per swipe
+      const yearlyKm = ((reels * 0.12 * 365) / 1000).toFixed(1);
+      const yearlyDays = ((mins * 365) / (60 * 24)).toFixed(1);
+      const kcal = Math.max(2, Math.round(reels * 0.2));
+
+      const pushups = Math.max(5, Math.round(mins * 0.8));
+      const pages = Math.max(2, Math.round(mins * 0.55));
+      const walkKm = (mins * 0.075).toFixed(1);
+      const chaiCups = Math.max(1, Math.round(mins / 15));
+
+      return { mins, reels, meters, yearlyKm, yearlyDays, kcal, pushups, pages, walkKm, chaiCups };
+    }
+
+    function renderAll() {
+      const m = computeMetrics();
+      const rank = getRankInfo(m.mins);
+
+      el('timeDisplay').textContent = formatDuration(m.mins);
+      el('roastSubtext').textContent = rank.sub;
+      el('rankPill').textContent = rank.label;
+      el('rankPill').className = `px-3 py-1 rounded-full text-xs font-bold border ${rank.pillClass}`;
+
+      el('reelsCount').textContent = m.reels.toLocaleString();
+      el('thumbDist').textContent = `${m.meters} m`;
+      el('thumbYearly').textContent = `~${m.yearlyKm} km / year swipe`;
+      el('yearlyDays').textContent = `${m.yearlyDays} days`;
+      el('caloriesBurn').textContent = `~${m.kcal} kcal`;
+
+      const equivs = [
+        { icon: '📖', title: `${m.pages} Book Pages`, desc: 'Aaram se padh sakte the' },
+        { icon: '💪', title: `${m.pushups} Pushups`, desc: 'Ya ek solid workout session' },
+        { icon: '🚶', title: `${m.walkKm} km Walk`, desc: 'Shaam ki fresh walk ho jaati' },
+        { icon: '☕', title: `${m.chaiCups} Chai Breaks`, desc: 'Doston ke saath asli gapshap' }
+      ];
+
+      el('equivList').innerHTML = equivs.map((item) => `
+        <div class="p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800/80 flex items-center gap-3">
+          <span class="text-2xl">${item.icon}</span>
+          <div>
+            <p class="text-sm font-bold text-white">${item.title}</p>
+            <p class="text-[11px] text-slate-400">${item.desc}</p>
+          </div>
+        </div>
+      `).join('');
+
+      // Share card updates
+      el('cardRank').textContent = rank.label;
+      el('cardBigStat').textContent = `${m.reels} Reels (${m.meters} m)`;
+      el('cardRoast').textContent = `"${rank.roast}"`;
+      el('cardYearly').textContent = `${m.yearlyDays} days/yr`;
+
+      // Highlight active quick button
+      document.querySelectorAll('.quick-btn').forEach((btn) => {
+        const bMins = Number(btn.getAttribute('data-mins'));
+        if (bMins === m.mins) {
+          btn.className = 'quick-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600/30 text-indigo-200 border border-indigo-500/50 transition';
+        } else {
+          btn.className = 'quick-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition';
+        }
+      });
+
+      renderLogs();
+    }
+
+    function renderLogs() {
+      const container = el('logChart');
+      if (!state.logs.length) {
+        container.innerHTML = '<p class="text-xs text-slate-500 italic self-center">Tap "Log Today" to track your daily Scroll Tax streak.</p>';
+        return;
+      }
+      const maxM = Math.max(...state.logs.map((l) => l.mins), 60);
+      container.innerHTML = state.logs.slice(-7).map((l) => {
+        const hPct = Math.max(15, Math.round((l.mins / maxM) * 100));
+        const color = l.mins <= 45 ? 'bg-emerald-500' : l.mins <= 120 ? 'bg-amber-500' : 'bg-rose-500';
+        return `
+          <div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+            <span class="text-[10px] text-slate-400 font-semibold">${l.mins}m</span>
+            <div class="w-full max-w-[36px] rounded-t-lg ${color} transition-all" style="height: ${hPct}%"></div>
+            <span class="text-[10px] text-slate-500">${l.day}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    el('minutesSlider').addEventListener('input', (e) => {
+      state.minutes = Number(e.target.value);
+      renderAll();
+    });
+
+    el('paceSelect').addEventListener('change', (e) => {
+      state.paceSec = Number(e.target.value);
+      renderAll();
+    });
+
+    document.querySelectorAll('.quick-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.minutes = Number(btn.getAttribute('data-mins'));
+        el('minutesSlider').value = state.minutes;
+        renderAll();
+      });
+    });
+
+    el('logTodayBtn').addEventListener('click', () => {
+      const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      const day = days[new Date().getDay()];
+      state.logs.push({ day, mins: state.minutes });
+      state.logs = state.logs.slice(-7);
+      try { localStorage.setItem('scroll_tax_logs', JSON.stringify(state.logs)); } catch (e) {}
+      renderLogs();
+      showToast('Today logged!');
+    });
+
+    el('clearLogBtn').addEventListener('click', () => {
+      state.logs = [];
+      try { localStorage.removeItem('scroll_tax_logs'); } catch (e) {}
+      renderLogs();
+      showToast('Log cleared');
+    });
+
+    el('copyCardBtn').addEventListener('click', async () => {
+      const m = computeMetrics();
+      const rank = getRankInfo(m.mins);
+      const txt = `📱 Scroll Tax Receipt (${rank.label})\nAaj maine ${formatDuration(m.mins)} scroll kiya = ${m.reels} Reels (${m.meters}m thumb distance)!\nYearly Tax: ${m.yearlyDays} pooray din/saal.\n${rank.roast}`;
+      try {
+        await navigator.clipboard.writeText(txt);
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      showToast('Receipt copied to clipboard!');
+    });
+
+    el('downloadPngBtn').addEventListener('click', () => {
+      const m = computeMetrics();
+      const rank = getRankInfo(m.mins);
+      const canvas = el('exportCanvas');
+      const ctx = canvas.getContext('2d');
+
+      // Background gradient
+      const grad = ctx.createLinearGradient(0, 0, 800, 520);
+      grad.addColorStop(0, '#1e1b4b');
+      grad.addColorStop(0.5, '#0f172a');
+      grad.addColorStop(1, '#4a044e');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 800, 520);
+
+      // Border
+      ctx.strokeStyle = 'rgba(217, 70, 239, 0.4)';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(20, 20, 760, 480);
+
+      // Header
+      ctx.fillStyle = '#f0abfc';
+      ctx.font = 'bold 20px Inter, sans-serif';
+      ctx.fillText('SCROLL TAX RECEIPT', 56, 78);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 22px Inter, sans-serif';
+      ctx.fillText(rank.label, 500, 78);
+
+      // Big Stat
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '24px Inter, sans-serif';
+      ctx.fillText(`Aaj ka scroll time: ${formatDuration(m.mins)}`, 56, 155);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 54px Inter, sans-serif';
+      ctx.fillText(`${m.reels} Reels (${m.meters} m)`, 56, 228);
+
+      // Roast box
+      ctx.fillStyle = 'rgba(0,0,0,0.35)';
+      ctx.fillRect(56, 270, 688, 100);
+      ctx.fillStyle = '#fde68a';
+      ctx.font = '600 24px Inter, sans-serif';
+      ctx.fillText(`"${rank.roast}"`, 80, 328);
+
+      // Footer
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '20px Inter, sans-serif';
+      ctx.fillText(`Yearly Tax: ${m.yearlyDays} days/year  •  ${m.yearlyKm} km thumb swipe`, 56, 445);
+
+      const link = document.createElement('a');
+      link.download = 'scroll-tax-receipt.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('Card saved as PNG!');
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      if (window.lucide) lucide.createIcons();
+    });
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
