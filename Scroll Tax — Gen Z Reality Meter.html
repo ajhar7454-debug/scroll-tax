@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="description" content="Scroll Tax — Gen Z Thumb Distance, Savage Roasts, Personality Cards & Time Reality Meter." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-512.png" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
+  <title>Scroll Tax — Gen Z Reality Meter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+    input[type="range"] { -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 10px; border-radius: 999px;
+      background: linear-gradient(90deg, #10b981 0%, #f59e0b 50%, #ef4444 100%);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 26px; height: 26px; border-radius: 999px;
+      background: #ffffff; border: 3px solid #d946ef; margin-top: -8px;
+      box-shadow: 0 4px 14px rgba(217, 70, 239, 0.45); transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.12); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-fuchsia-500/30 pb-24">
+  <!-- Header -->
+  <header class="border-b border-slate-800/80 bg-slate-950/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-fuchsia-500 via-rose-500 to-amber-500 flex items-center justify-center shadow-lg shadow-rose-500/20">
+          <i data-lucide="flame" class="w-5 h-5 text-white"></i>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">Scroll Tax</h1>
+          <p class="text-[11px] text-slate-400 hidden sm:block">5cm/Swipe • Savage Gen Z Reality Meter</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span id="rankPill" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 truncate max-w-[180px]">
+          Thumb Athlete 🏃‍♂️
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed top-20 right-4 z-50 px-4 py-2.5 rounded-xl bg-slate-800 border border-fuchsia-500/40 text-sm text-white shadow-2xl flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toastText">Saved!</span>
+  </div>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-5 space-y-6">
+
+    <!-- ==================== TAB 1: METER ==================== -->
+    <div id="tab-meter" class="tab-panel active space-y-5">
+
+      <!-- Slider Card -->
+      <section class="bg-slate-900/90 border border-slate-800 rounded-3xl p-5 sm:p-7 shadow-2xl space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-fuchsia-400">Aaj ka sach batao</p>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">Aaj kitni der Reels / Shorts scroll ki?</h2>
+          </div>
+          <div class="text-left sm:text-right">
+            <span id="timeDisplay" class="text-3xl sm:text-4xl font-black bg-gradient-to-r from-amber-300 via-rose-400 to-fuchsia-400 bg-clip-text text-transparent">1 hr 30 min</span>
+            <p id="roastSubtext" class="text-xs text-slate-400 mt-0.5">Algorithm khush hai aapse 👀</p>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <input id="minutesSlider" type="range" min="10" max="720" step="5" value="90" class="w-full" />
+          <div class="flex justify-between text-[11px] text-slate-500 font-medium">
+            <span>10m (Sharif)</span>
+            <span>3h (Addict)</span>
+            <span>6h (Zombie)</span>
+            <span>12h (RIP Sleep)</span>
+          </div>
+        </div>
+
+        <!-- Quick Presets + Pace -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-3 border-t border-slate-800/80">
+          <div class="flex flex-wrap gap-2">
+            <button data-mins="15" class="quick-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700">15m</button>
+            <button data-mins="45" class="quick-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700">45m</button>
+            <button data-mins="90" class="quick-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700">1.5h</button>
+            <button data-mins="180" class="quick-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700">3h</button>
+            <button data-mins="360" class="quick-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700">6h</button>
+          </div>
+
+          <div class="flex items-center gap-2 text-xs">
+            <span class="text-slate-400 font-medium">Speed:</span>
+            <select id="paceSelect" class="bg-slate-800 border border-slate-700 text-slate-100 rounded-xl px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-fuchsia-500">
+              <option value="12">Fast (~12 sec/reel)</option>
+              <option value="20" selected>Normal (~20 sec/reel)</option>
+              <option value="35">Slow (~35 sec/reel)</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 Stat Cards -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 space-y-1">
+          <div class="flex items-center justify-between text-slate-400">
+            <span class="text-xs font-medium">Reels Watched</span>
+            <i data-lucide="smartphone" class="w-4 h-4 text-fuchsia-400"></i>
+          </div>
+          <p id="reelsCount" class="text-2xl sm:text-3xl font-black text-white">270</p>
+          <p class="text-[11px] text-slate-400">alag-alag logon ki life</p>
+        </div>
+
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 space-y-1">
+          <div class="flex items-center justify-between text-slate-400">
+            <span class="text-xs font-medium">Thumb Distance</span>
+            <i data-lucide="move-vertical" class="w-4 h-4 text-amber-400"></i>
+          </div>
+          <p id="thumbDist" class="text-2xl sm:text-3xl font-black text-white">13.5 m</p>
+          <p id="thumbYearly" class="text-[11px] text-slate-400">~4.9 km/yr (@ 5cm/swipe)</p>
+        </div>
+
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 space-y-1">
+          <div class="flex items-center justify-between text-slate-400">
+            <span class="text-xs font-medium">Yearly Tax</span>
+            <i data-lucide="calendar-x" class="w-4 h-4 text-rose-400"></i>
+          </div>
+          <p id="yearlyDays" class="text-2xl sm:text-3xl font-black text-white">22.8 days</p>
+          <p id="yearlyHours" class="text-[11px] text-slate-400">~548 hours/year</p>
+        </div>
+
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 space-y-1">
+          <div class="flex items-center justify-between text-slate-400">
+            <span class="text-xs font-medium">Personality</span>
+            <i data-lucide="skull" class="w-4 h-4 text-emerald-400"></i>
+          </div>
+          <p id="personalityShort" class="text-lg sm:text-xl font-black text-white leading-tight">Mild Delusion</p>
+          <p id="delusionTag" class="text-[11px] text-slate-400">Tap roast below 🔥</p>
+        </div>
+      </section>
+
+      <!-- Savage Roast Engine -->
+      <section class="bg-gradient-to-br from-rose-950/60 via-slate-900 to-fuchsia-950/50 border border-rose-500/30 rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">ROAST MY SCREEN TIME</span>
+          </div>
+          <button id="nextRoastBtn" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-rose-500 hover:bg-rose-400 text-white shadow-lg shadow-rose-500/25 transition active:scale-95">
+            Roast Me Again 🔥
+          </button>
+        </div>
+
+        <p id="roastBoxText" class="text-base sm:text-lg font-bold text-amber-200 leading-relaxed">
+          "Bas 5 minute bolke 270 Reels khatam kar di. Algorithm tera boss ban chuka hai!"
+        </p>
+
+        <div class="flex flex-wrap gap-2">
+          <button id="copyRoastBtn" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700">Copy Roast</button>
+          <button id="waShareRoastBtn" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600/25 hover:bg-emerald-600/40 text-emerald-200 border border-emerald-500/40">WhatsApp Share 📲</button>
+        </div>
+      </section>
+
+      <!-- Excuse / Bahana Detector -->
+      <section class="bg-slate-900/80 border border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4">
+        <div>
+          <h3 class="text-base font-bold text-white flex items-center gap-2">
+            <i data-lucide="radar" class="w-4 h-4 text-fuchsia-400"></i>
+            Bahana Detector (Apna Excuse Chuno)
+          </h3>
+          <p class="text-xs text-slate-400 mt-0.5">Sach batao, kis bahane se phone uthaya tha?</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="excuseButtons">
+          <button data-excuse="5min" class="excuse-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">Sirf 5 min break liya tha</button>
+          <button data-excuse="friend" class="excuse-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">Dost ne 1 reel bheji thi</button>
+          <button data-excuse="sleep" class="excuse-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">Neend nahi aa rahi thi</button>
+          <button data-excuse="research" class="excuse-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">Research / Kaam kar raha tha</button>
+          <button data-excuse="bored" class="excuse-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">Bas thoda bore ho raha tha</button>
+        </div>
+
+        <div id="excuseResult" class="hidden p-4 rounded-2xl bg-slate-950 border border-fuchsia-500/30 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-fuchsia-300 uppercase">Delusion Meter</span>
+            <span id="excuseScore" class="text-sm font-black text-rose-400">97% Jhooth</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+            <div id="excuseBar" class="h-full bg-gradient-to-r from-amber-400 to-rose-500" style="width: 97%"></div>
+          </div>
+          <p id="excuseReply" class="text-xs sm:text-sm text-slate-200 font-medium pt-1"></p>
+        </div>
+      </section>
+
+      <!-- Life Lost & Time-to-Money -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4">
+          <div>
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+              <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
+              Itne Time Mein Kya Ho Sakta Tha?
+            </h3>
+            <p class="text-[11px] text-slate-400 mt-0.5">Illustrative estimates only—koi guarantee nahi ki aap sach mein karte 😂</p>
+          </div>
+          <div id="equivList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- Time to Money -->
+        <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4">
+          <div>
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+              <i data-lucide="indian-rupee" class="w-4 h-4 text-emerald-400"></i>
+              Time-to-Money Reality Check
+            </h3>
+            <p class="text-[11px] text-slate-400 mt-0.5">Apna hypothetical hourly rate daalo (sirf hisaab ke liye, actual income loss nahi)</p>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <label class="text-xs text-slate-300 font-medium whitespace-nowrap">Hourly Target (₹):</label>
+            <input id="hourlyRateInput" type="number" min="0" max="50000" value="200" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800">
+              <p class="text-[11px] text-slate-400">Aaj ka Hypothetical Tax</p>
+              <p id="moneyToday" class="text-xl font-black text-amber-300 mt-0.5">₹300</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800">
+              <p class="text-[11px] text-slate-400">Saal ka Hypothetical Loss</p>
+              <p id="moneyYearly" class="text-xl font-black text-rose-400 mt-0.5">₹1,09,500</p>
+            </div>
+          </div>
+          <p class="text-[10px] text-slate-500">*Hypothetical opportunity cost only—not actual lost income.</p>
+        </div>
+      </section>
+
+      <!-- 7-Day Log + Shareable Reality Receipt -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-white">7-Day Scroll Log</h3>
+              <p class="text-xs text-slate-400">Log dabane par Lifetime Stats &amp; Badges bhi update honge</p>
+            </div>
+            <div class="flex gap-2">
+              <button id="logTodayBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition">Log Today</button>
+              <button id="clearLogBtn" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">Clear</button>
+            </div>
+          </div>
+          <div id="logChart" class="h-36 flex items-end justify-between gap-2 pt-4 border-t border-slate-800/80"></div>
+        </div>
+
+        <!-- Receipt Preview -->
+        <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4">
+          <div id="shareCardPreview" class="rounded-2xl p-5 bg-gradient-to-br from-indigo-950 via-slate-900 to-fuchsia-950 border border-fuchsia-500/30 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-widest text-fuchsia-300">SCROLL TAX RECEIPT</span>
+              <span id="cardRank" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white/10 text-white">Thumb Athlete</span>
+            </div>
+            <div>
+              <p id="cardBigStat" class="text-2xl font-black text-white">270 Reels (13.5 m)</p>
+              <p id="cardRoast" class="text-xs text-amber-200/90 mt-1 italic line-clamp-2">"Bas 5 minute bolke 270 Reels khatam kar di!"</p>
+            </div>
+            <div class="pt-2 border-t border-white/10 flex justify-between text-[11px] text-slate-300">
+              <span>Yearly: <strong id="cardYearly" class="text-white">22.8 days/yr</strong></span>
+              <span>@ 5cm / swipe</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button id="copyCardBtn" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white border border-slate-700">Copy Text</button>
+            <button id="downloadPngBtn" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold bg-gradient-to-r from-fuchsia-600 to-rose-600 text-white">Save PNG</button>
+            <button id="nativeShareBtn" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white">Share 📤</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== TAB 2: FUTURE & WRAPPED ==================== -->
+    <div id="tab-future" class="tab-panel space-y-5">
+      <section class="bg-slate-900/90 border border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-rose-400">Time Machine Warning</span>
+          <h2 class="text-xl font-extrabold text-white mt-0.5">Agar Aise Hi Chalta Raha Toh...</h2>
+          <p class="text-xs text-slate-400">Current slider (<span id="futureMinsLabel" class="text-amber-300 font-bold">1 hr 30 min/day</span>) ke hisaab se aapka future:</p>
+        </div>
+
+        <div id="futureGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      </section>
+
+      <!-- Scroll Wrapped Story Card -->
+      <section class="bg-slate-900/90 border border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-fuchsia-400">Spotify Wrapped Style</span>
+            <h2 class="text-xl font-extrabold text-white mt-0.5">Aapka Scroll Wrapped Card</h2>
+            <p class="text-xs text-slate-400">Instagram Story (9:16) format mein download karke flex (ya ro) karo!</p>
+          </div>
+          <button id="downloadWrappedBtn" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-fuchsia-600 via-rose-600 to-amber-500 text-white shadow-lg">
+            Download Insta Story PNG 📸
+          </button>
+        </div>
+
+        <div id="wrappedPreview" class="max-w-sm mx-auto rounded-3xl p-6 bg-gradient-to-b from-fuchsia-950 via-slate-950 to-indigo-950 border border-fuchsia-500/40 space-y-4 text-center shadow-2xl">
+          <p class="text-[11px] font-black tracking-widest uppercase text-fuchsia-300">SCROLL TAX WRAPPED</p>
+          <p id="wrapTitle" class="text-2xl font-black text-white">Algorithm's Unpaid Intern</p>
+          <div class="grid grid-cols-2 gap-2.5 text-left">
+            <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
+              <p class="text-[10px] text-slate-400">Yearly Reels</p>
+              <p id="wrapReels" class="text-lg font-black text-white">98,550</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
+              <p class="text-[10px] text-slate-400">Thumb Travel</p>
+              <p id="wrapKm" class="text-lg font-black text-amber-300">4.9 km</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
+              <p class="text-[10px] text-slate-400">Days Gaye</p>
+              <p id="wrapDays" class="text-lg font-black text-rose-400">22.8 days</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
+              <p class="text-[10px] text-slate-400">Lifetime Logged</p>
+              <p id="wrapLife" class="text-lg font-black text-emerald-300">0 hrs</p>
+            </div>
+          </div>
+          <p id="wrapQuote" class="text-xs italic text-amber-200">"Instagram ne aapke 22.8 din le liye, badle mein sirf meme diye."</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== TAB 3: BADGES & DETOX ==================== -->
+    <div id="tab-badges" class="tab-panel space-y-5">
+      <!-- Local Profile & Lifetime Stats -->
+      <section class="bg-slate-900/90 border border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <button id="avatarBtn" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-fuchsia-600 to-indigo-600 text-2xl flex items-center justify-center border border-white/20 shadow-lg" title="Tap to change avatar">🧟</button>
+            <div>
+              <input id="profileNameInput" type="text" maxlength="20" value="Desi Scroller" class="bg-transparent border-b border-slate-700 focus:border-fuchsia-400 text-lg font-extrabold text-white focus:outline-none w-44" />
+              <p class="text-[11px] text-slate-400 mt-0.5">Tap name or emoji to customize (local only)</p>
+            </div>
+          </div>
+          <div class="text-xs text-slate-400">
+            Badges Unlocked: <strong id="badgeCountText" class="text-amber-300">0 / 10</strong>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+          <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800">
+            <p class="text-[11px] text-slate-400">Lifetime Reels</p>
+            <p id="lifeReels" class="text-xl font-black text-white">0</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800">
+            <p class="text-[11px] text-slate-400">Lifetime Hours</p>
+            <p id="lifeHours" class="text-xl font-black text-fuchsia-300">0 hrs</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800">
+            <p class="text-[11px] text-slate-400">Lifetime Distance</p>
+            <p id="lifeMeters" class="text-xl font-black text-amber-300">0 m</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-950 border border-slate-800">
+            <p class="text-[11px] text-slate-400">Logs Saved</p>
+            <p id="lifeDaysCount" class="text-xl font-black text-emerald-300">0</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Touch Grass Detox Challenge -->
+      <section class="bg-gradient-to-br from-emerald-950/50 via-slate-900 to-slate-900 border border-emerald-500/30 rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Touch Grass Challenge</span>
+            <h3 class="text-lg font-extrabold text-white mt-0.5">Digital Detox Streak: <span id="detoxStreakVal" class="text-emerald-300">0 Days</span> 🌱</h3>
+            <p class="text-xs text-slate-400">Goal: 24h → 7 Days → 30 Days bina mindless scrolling</p>
+          </div>
+          <div class="flex gap-2">
+            <button id="detoxCheckInBtn" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg">Aaj Control Kiya ✅</button>
+            <button id="detoxResetBtn" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-rose-300 border border-slate-700">Relapse 😅</button>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-[11px] text-slate-400">
+            <span>30-Day Detox Progress</span>
+            <span id="detoxPct">0%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
+            <div id="detoxBar" class="h-full bg-gradient-to-r from-emerald-400 to-teal-300 transition-all" style="width: 0%"></div>
+          </div>
+        </div>
+        <p id="detoxSarcasm" class="text-xs italic text-emerald-200/80">"Agar jhooth bolke button dabaya, to algorithm kal tujhe aur cringe reels dikhayega."</p>
+      </section>
+
+      <!-- Achievements Grid -->
+      <section class="bg-slate-900/90 border border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4">
+        <div>
+          <h3 class="text-lg font-extrabold text-white">Achievements &amp; Savage Badges</h3>
+          <p class="text-xs text-slate-400">"Log Today" aur "Detox" use karne par badges unlock hote hain</p>
+        </div>
+        <div id="badgesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </section>
+    </div>
+
+    <!-- ==================== TAB 4: CERTIFICATES ==================== -->
+    <div id="tab-certs" class="tab-panel space-y-5">
+      <section class="bg-slate-900/90 border border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Official Beizzati Document</span>
+          <h2 class="text-xl font-extrabold text-white mt-0.5">Sarcastic Certificate Generator</h2>
+          <p class="text-xs text-slate-400">Apna (ya apne dost ka) naam daalo aur WhatsApp group mein bhejo 😂</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs text-slate-400 block mb-1">Naam likho:</label>
+            <input id="certNameInput" type="text" maxlength="24" value="Ajhar" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white font-bold focus:outline-none focus:ring-2 focus:ring-amber-400" />
+          </div>
+          <div>
+            <label class="text-xs text-slate-400 block mb-1">Certificate Chuno:</label>
+            <select id="certTypeSelect" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white font-semibold focus:outline-none focus:ring-2 focus:ring-amber-400">
+              <option value="intern">Unpaid Intern at Meta &amp; YouTube</option>
+              <option value="athlete">National Thumb Marathon Gold Medalist</option>
+              <option value="zombie">Certified 3 AM Dopamine Zombie</option>
+              <option value="taxpayer">Lifetime Scroll Tax Payer</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Certificate Preview -->
+        <div class="rounded-2xl p-6 bg-gradient-to-br from-slate-950 via-indigo-950/80 to-slate-950 border-2 border-amber-400/50 text-center space-y-3 shadow-2xl">
+          <p class="text-[10px] tracking-[0.25em] uppercase text-amber-300 font-bold">MINISTRY OF WASTED TIME &amp; DOPAMINE</p>
+          <h3 id="certPreviewTitle" class="text-xl sm:text-2xl font-black text-white">UNPAID INTERN AT META &amp; YOUTUBE</h3>
+          <p class="text-xs text-slate-400">This certifies that</p>
+          <p id="certPreviewName" class="text-2xl font-black bg-gradient-to-r from-amber-300 to-fuchsia-400 bg-clip-text text-transparent">Ajhar</p>
+          <p id="certPreviewDesc" class="text-xs sm:text-sm text-slate-300 max-w-md mx-auto">has proudly scrolled 270 Reels (13.5 m) today for ₹0 salary and zero productivity.</p>
+          <div class="pt-3 flex justify-between items-center text-[11px] text-slate-400 border-t border-white/10">
+            <span>Signed: <strong class="text-fuchsia-300">The Algorithm</strong></span>
+            <span class="px-2 py-0.5 rounded border border-rose-500/50 text-rose-300 font-bold">VERIFIED BRAINROT</span>
+          </div>
+        </div>
+
+        <button id="downloadCertBtn" class="w-full py-3 rounded-xl text-sm font-bold bg-gradient-to-r from-amber-500 via-rose-500 to-fuchsia-600 text-white shadow-lg">
+          Download Certificate PNG 🏆
+        </button>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- Bottom Mobile Navigation -->
+  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-slate-950/95 backdrop-blur border-t border-slate-800">
+    <div class="max-w-5xl mx-auto grid grid-cols-4 h-16">
+      <button data-tab="meter" class="nav-tab flex flex-col items-center justify-center gap-1 text-fuchsia-400 font-bold">
+        <i data-lucide="gauge" class="w-5 h-5"></i>
+        <span class="text-[11px]">Meter</span>
+      </button>
+      <button data-tab="future" class="nav-tab flex flex-col items-center justify-center gap-1 text-slate-400">
+        <i data-lucide="sparkles" class="w-5 h-5"></i>
+        <span class="text-[11px]">Wrapped</span>
+      </button>
+      <button data-tab="badges" class="nav-tab flex flex-col items-center justify-center gap-1 text-slate-400">
+        <i data-lucide="trophy" class="w-5 h-5"></i>
+        <span class="text-[11px]">Badges</span>
+      </button>
+      <button data-tab="certs" class="nav-tab flex flex-col items-center justify-center gap-1 text-slate-400">
+        <i data-lucide="award" class="w-5 h-5"></i>
+        <span class="text-[11px]">Certs</span>
+      </button>
+    </div>
+  </nav>
+
+  <canvas id="exportCanvas" width="800" height="520" class="hidden"></canvas>
+  <canvas id="storyCanvas" width="1080" height="1920" class="hidden"></canvas>
+
+  <script>
+    const SWIPE_METERS = 0.05; // 5 cm per swipe!
+    const AVATARS = ['🧟', '🤡', '🦥', '📱', '🔥', '💀', '👀', '🧠'];
+
+    const ROAST_BANK = {
+      low: [
+        "10-45 min? Tu pakka jhooth bol raha hai—ja pehle Digital Wellbeing check kar!",
+        "Itna kam? Lagta hai aaj Wi-Fi recharge khatam ho gaya tha.",
+        "Sharif banne ki acting achhi hai, par sach bata doosre phone pe dekha na?",
+        "Algorithm aaj tujhse naraz hai—itni kam attendance nahi chalegi!",
+        "Good job bhai, par screenshot liye bina koi yakeen nahi karega."
+      ],
+      mid: [
+        "Bas '5 minute' bolke itni Reels khatam kar di? Sharam kar thodi.",
+        "Instagram tujhe dopamine mein salary de raha hai—cash ₹0.",
+        "Tera angootha aaj gym ke leg day se zyada chala hai.",
+        "Itne time mein tu 3 baar Maggi bana ke kha leta aur thoda padh bhi leta.",
+        "Algorithm ko tere gharwalon se zyada pata hai tu kab khush aur kab bore hota hai.",
+        "Tu user nahi hai bhai, tu Meta ka free beta tester ban gaya hai.",
+        "Ek aur reel dekh le—waise bhi kaunsi Elon Musk wali meeting miss ho rahi hai!"
+      ],
+      high: [
+        "Congratulations! Tu officially Algorithm ka full-time unpaid employee hai.",
+        "Instagram ka CEO tere naam ka ek cabin book karne wala hai.",
+        "Bhai phone charge pe laga ke bhi tu hi scroll karta hai na?",
+        "Teri aankhein ab laal nahi, buffering symbol dikha rahi hain.",
+        "Tune aaj itna swipe kiya hai ki tere phone ka screen protector bhi maafi maang raha hai.",
+        "Tu Instagram nahi chala raha—Instagram tera poora din chala raha hai.",
+        "Itni der mein log Nainital ghoom aate hain, tune bistar mein pade-pade duniya dekh li.",
+        "Sone se pehle 'last reel' bolkar 2 ghante aage nikal jaane wale legend ho aap!"
+      ],
+      extreme: [
+        "Bhai tu insaan nahi, ab phone ka charger ban chuka hai—hamesha chipka rehta hai!",
+        "6+ ghante?! Tera brain ab 15-second ke format mein sochta hoga.",
+        "Doctor ko dikha, kahin angoothe mein 6-pack abs na aa gaye hon.",
+        "Aaj ka din officially Meta aur YouTube ke naam donate kar diya gaya hai. RIP.",
+        "Bhai agar scrolling Olympic sport hota, to aaj India ko Gold pakka tha!",
+        "Tere bed ko bhi lagta hoga ki tu ek furniture piece hai."
+      ]
+    };
+
+    const EXCUSES = {
+      '5min': { score: '96% Jhooth', pct: 96, reply: 'Duniya ka sabse bada scam: "Bas 5 min dekhunga." Uske baad seedha 2 ghante gayab!' },
+      'friend': { score: '92% Delusion', pct: 92, reply: 'Dost ne sirf 1 reel bheji thi, baaki ki 269 reels kya bhoot ne chalayi?' },
+      'sleep': { score: '99% Trap', pct: 99, reply: 'Neend laane ke liye phone uthaya aur neend ko hi block kar diya. Genius!' },
+      'research': { score: '100% Topi', pct: 100, reply: 'Haan bhai, kachori aur dance video dekhna bohot zaroori PhD research hai!' },
+      'bored': { score: '88% Bahana', pct: 88, reply: 'Bore hone par dimaag chalta hai, par tune usko 15-second ke loop mein daal diya!' }
+    };
+
+    const BADGES = [
+      { id: 'first_log', title: 'Sach Bolne Wala', desc: 'Log your first Scroll Tax day', icon: '📝', check: (s) => s.lifetime.logsCount >= 1 },
+      { id: 'reels_1000', title: '1,000 Reels Club', desc: '1,000 lifetime reels logged', icon: '📱', check: (s) => s.lifetime.reels >= 1000 },
+      { id: 'reels_10000', title: '10,000 Reels Veteran', desc: '10,000 lifetime reels logged', icon: '💀', check: (s) => s.lifetime.reels >= 10000 },
+      { id: 'marathon', title: 'Thumb Marathoner', desc: '100+ meters lifetime thumb swipe', icon: '🏃', check: (s) => s.lifetime.meters >= 100 },
+      { id: 'km_club', title: '1 KM Screen Ghisai', desc: '1,000m (1 km) lifetime thumb swipe', icon: '🔥', check: (s) => s.lifetime.meters >= 1000 },
+      { id: 'night_owl', title: 'Night Owl', desc: 'Opened app between 12 AM - 4 AM', icon: '🦉', check: (s) => s.nightOwl },
+      { id: 'zombie', title: 'Certified Zombie', desc: 'Logged a 5+ hour scroll day', icon: '🧟', check: (s) => s.maxSingleMins >= 300 },
+      { id: 'detox_1', title: 'Touch Grass Rookie', desc: '1-day Digital Detox streak', icon: '🌱', check: (s) => s.detoxStreak >= 1 },
+      { id: 'detox_7', title: '7-Day Detox Survivor', desc: '7-day Digital Detox streak', icon: '🛡️', check: (s) => s.detoxStreak >= 7 },
+      { id: 'detox_30', title: 'Touch Grass Legend', desc: '30-day Digital Detox streak', icon: '👑', check: (s) => s.detoxStreak >= 30 }
+    ];
+
+    function loadJSON(key, fallback) {
+      try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
+    }
+    function saveJSON(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+
+    const state = {
+      minutes: 90,
+      paceSec: 20,
+      hourlyRate: 200,
+      roastIndex: 0,
+      logs: loadJSON('scroll_tax_logs', []),
+      lifetime: loadJSON('scroll_tax_lifetime', { reels: 0, mins: 0, meters: 0, logsCount: 0 }),
+      detoxStreak: Number(localStorage.getItem('scroll_tax_detox') || 0),
+      maxSingleMins: Number(localStorage.getItem('scroll_tax_max_mins') || 0),
+      nightOwl: localStorage.getItem('scroll_tax_night') === '1' || (new Date().getHours() >= 0 && new Date().getHours() < 4),
+      profileName: localStorage.getItem('scroll_tax_name') || 'Desi Scroller',
+      avatarIdx: Number(localStorage.getItem('scroll_tax_avatar') || 0)
+    };
+    if (state.nightOwl) try { localStorage.setItem('scroll_tax_night', '1'); } catch (e) {}
+
+    const el = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const t = el('toast');
+      el('toastText').textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function formatDuration(mins) {
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      if (h === 0) return `${m} min`;
+      if (m === 0) return `${h} hr`;
+      return `${h} hr ${m} min`;
+    }
+
+    function getRankInfo(mins) {
+      if (mins <= 45) return {
+        label: 'Suspiciously Sharif 😇', sub: 'Sach bol, doosre phone pe dekha na?',
+        personality: 'The Casual Scroller', pillClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30', tier: 'low'
+      };
+      if (mins <= 120) return {
+        label: 'Mild Delusion 👀', sub: '"Bas 5 minute" bolke 1 ghanta nikal gaya!',
+        personality: 'The Casual Scroller', pillClass: 'bg-sky-500/15 text-sky-300 border-sky-500/30', tier: 'mid'
+      };
+      if (mins <= 240) return {
+        label: 'Thumb Athlete 🏃‍♂️', sub: 'Angoothe ne aaj marathon daud li!',
+        personality: 'The Algorithm Slave', pillClass: 'bg-amber-500/15 text-amber-300 border-amber-500/30', tier: 'high'
+      };
+      if (mins <= 360) return {
+        label: "Algorithm's Intern 🤡", sub: 'Instagram aapko ₹0 salary de raha hai!',
+        personality: 'The Full-Time Scroller', pillClass: 'bg-rose-500/15 text-rose-300 border-rose-500/30', tier: 'high'
+      };
+      return {
+        label: 'Certified Zombie 🧟', sub: 'Phone rakh de bhai, taazi hawa kha le!',
+        personality: 'The Endless Scroller', pillClass: 'bg-fuchsia-500/20 text-fuchsia-300 border-fuchsia-500/40', tier: 'extreme'
+      };
+    }
+
+    function getCurrentRoast(tier) {
+      const list = ROAST_BANK[tier] || ROAST_BANK.mid;
+      return list[state.roastIndex % list.length];
+    }
+
+    function computeMetrics(mins = state.minutes) {
+      const totalSec = mins * 60;
+      const reels = Math.round(totalSec / state.paceSec);
+      const metersNum = reels * SWIPE_METERS;
+      const meters = metersNum.toFixed(1);
+      const yearlyKm = ((metersNum * 365) / 1000).toFixed(1);
+      const yearlyHours = Math.round((mins * 365) / 60);
+      const yearlyDays = ((mins * 365) / (60 * 24)).toFixed(1);
+
+      const pushups = Math.max(5, Math.round(mins * 0.8));
+      const pages = Math.max(2, Math.round(mins * 0.55));
+      const walkKm = (mins * 0.075).toFixed(1);
+      const maggiCount = Math.max(1, Math.floor(mins / 10));
+      const skillHours = (mins / 60).toFixed(1);
+
+      const moneyToday = Math.round((mins / 60) * state.hourlyRate);
+      const moneyYearly = Math.round(((mins * 365) / 60) * state.hourlyRate);
+
+      return { mins, reels, metersNum, meters, yearlyKm, yearlyHours, yearlyDays, pushups, pages, walkKm, maggiCount, skillHours, moneyToday, moneyYearly };
+    }
+
+    function renderAll() {
+      const m = computeMetrics();
+      const rank = getRankInfo(m.mins);
+      const roast = getCurrentRoast(rank.tier);
+
+      el('timeDisplay').textContent = formatDuration(m.mins);
+      el('roastSubtext').textContent = rank.sub;
+      el('rankPill').textContent = rank.label;
+      el('rankPill').className = `px-3 py-1 rounded-full text-xs font-bold border truncate max-w-[180px] ${rank.pillClass}`;
+
+      el('reelsCount').textContent = m.reels.toLocaleString('en-IN');
+      el('thumbDist').textContent = `${m.meters} m`;
+      el('thumbYearly').textContent = `~${m.yearlyKm} km/yr (@ 5cm/swipe)`;
+      el('yearlyDays').textContent = `${m.yearlyDays} days`;
+      el('yearlyHours').textContent = `~${m.yearlyHours.toLocaleString('en-IN')} hrs/year`;
+      el('personalityShort').textContent = rank.personality;
+
+      el('roastBoxText').textContent = `"${roast}"`;
+
+      const equivs = [
+        { icon: '🍜', title: `${m.maggiCount} Baar Maggi`, desc: 'Bhookh aur boredom dono khatam' },
+        { icon: '📖', title: `${m.pages} Book Pages`, desc: 'Illustrative reading estimate' },
+        { icon: '💪', title: `${m.pushups} Pushups`, desc: 'Illustrative fitness estimate' },
+        { icon: '🧠', title: `${m.skillHours} hrs Skill Learning`, desc: 'Coding, editing ya exam prep' }
+      ];
+      el('equivList').innerHTML = equivs.map((item) => `
+        <div class="p-3 rounded-2xl bg-slate-950/70 border border-slate-800/80 flex items-center gap-3">
+          <span class="text-2xl">${item.icon}</span>
+          <div>
+            <p class="text-xs sm:text-sm font-bold text-white">${item.title}</p>
+            <p class="text-[11px] text-slate-400">${item.desc}</p>
+          </div>
+        </div>
+      `).join('');
+
+      el('moneyToday').textContent = `₹${m.moneyToday.toLocaleString('en-IN')}`;
+      el('moneyYearly').textContent = `₹${m.moneyYearly.toLocaleString('en-IN')}`;
+
+      el('cardRank').textContent = rank.label;
+      el('cardBigStat').textContent = `${m.reels.toLocaleString('en-IN')} Reels (${m.meters} m)`;
+      el('cardRoast').textContent = `"${roast}"`;
+      el('cardYearly').textContent = `${m.yearlyDays} days/yr`;
+
+      document.querySelectorAll('.quick-btn').forEach((btn) => {
+        const bMins = Number(btn.getAttribute('data-mins'));
+        btn.className = bMins === m.mins
+          ? 'quick-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-fuchsia-600/30 text-fuchsia-200 border border-fuchsia-500/60 transition'
+          : 'quick-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition';
+      });
+
+      renderLogs();
+      renderFutureAndWrapped(m, rank);
+      renderBadgesAndLifetime();
+      renderCertPreview(m);
+    }
+
+    function renderLogs() {
+      const container = el('logChart');
+      if (!state.logs.length) {
+        container.innerHTML = '<p class="text-xs text-slate-500 italic self-center">Tap "Log Today" to start tracking your Scroll Tax.</p>';
+        return;
+      }
+      const maxM = Math.max(...state.logs.map((l) => l.mins), 60);
+      container.innerHTML = state.logs.slice(-7).map((l) => {
+        const hPct = Math.max(15, Math.round((l.mins / maxM) * 100));
+        const color = l.mins <= 45 ? 'bg-emerald-500' : l.mins <= 150 ? 'bg-amber-500' : 'bg-rose-500';
+        return `
+          <div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+            <span class="text-[10px] text-slate-400 font-semibold">${l.mins}m</span>
+            <div class="w-full max-w-[34px] rounded-t-lg ${color} transition-all" style="height: ${hPct}%"></div>
+            <span class="text-[10px] text-slate-500">${l.day}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderFutureAndWrapped(m, rank) {
+      el('futureMinsLabel').textContent = `${formatDuration(m.mins)}/day`;
+      const yearsList = [1, 5, 10, 20];
+      el('futureGrid').innerHTML = yearsList.map((yr) => {
+        const hrs = Math.round((m.mins * 365 * yr) / 60);
+        const days = ((m.mins * 365 * yr) / (60 * 24)).toFixed(1);
+        const reels = Math.round(m.reels * 365 * yr);
+        const km = ((m.metersNum * 365 * yr) / 1000).toFixed(0);
+        return `
+          <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-300">${yr} Year${yr > 1 ? 's' : ''}</span>
+            <p class="text-2xl font-black text-white">${days} days</p>
+            <p class="text-xs text-slate-400">${hrs.toLocaleString('en-IN')} hours • ${Number(km).toLocaleString('en-IN')} km</p>
+            <p class="text-[11px] text-amber-300 font-semibold">${reels.toLocaleString('en-IN')} Reels</p>
+          </div>
+        `;
+      }).join('');
+
+      el('wrapTitle').textContent = rank.personality;
+      el('wrapReels').textContent = (m.reels * 365).toLocaleString('en-IN');
+      el('wrapKm').textContent = `${m.yearlyKm} km`;
+      el('wrapDays').textContent = `${m.yearlyDays} days`;
+      el('wrapLife').textContent = `${(state.lifetime.mins / 60).toFixed(1)} hrs`;
+      el('wrapQuote').textContent = `"${rank.sub}"`;
+    }
+
+    function renderBadgesAndLifetime() {
+      el('avatarBtn').textContent = AVATARS[state.avatarIdx % AVATARS.length];
+      el('profileNameInput').value = state.profileName;
+      el('lifeReels').textContent = state.lifetime.reels.toLocaleString('en-IN');
+      el('lifeHours').textContent = `${(state.lifetime.mins / 60).toFixed(1)} hrs`;
+      el('lifeMeters').textContent = state.lifetime.meters >= 1000 ? `${(state.lifetime.meters / 1000).toFixed(2)} km` : `${state.lifetime.meters.toFixed(1)} m`;
+      el('lifeDaysCount').textContent = state.lifetime.logsCount;
+
+      el('detoxStreakVal').textContent = `${state.detoxStreak} Day${state.detoxStreak === 1 ? '' : 's'}`;
+      const pct = Math.min(100, Math.round((state.detoxStreak / 30) * 100));
+      el('detoxPct').textContent = `${pct}%`;
+      el('detoxBar').style.width = `${pct}%`;
+
+      let unlockedCount = 0;
+      el('badgesGrid').innerHTML = BADGES.map((b) => {
+        const unlocked = b.check(state);
+        if (unlocked) unlockedCount++;
+        return `
+          <div class="p-3.5 rounded-2xl border flex items-center gap-3 ${unlocked ? 'bg-fuchsia-950/30 border-fuchsia-500/40' : 'bg-slate-950/60 border-slate-800/80 opacity-55'}">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center text-2xl ${unlocked ? 'bg-fuchsia-500/20' : 'bg-slate-800'}">${b.icon}</div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <p class="text-sm font-bold text-white truncate">${b.title}</p>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${unlocked ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-800 text-slate-400'}">${unlocked ? 'UNLOCKED' : 'LOCKED'}</span>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-0.5">${b.desc}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+      el('badgeCountText').textContent = `${unlockedCount} / ${BADGES.length}`;
+    }
+
+    function getCertDetails(m) {
+      const name = el('certNameInput').value.trim() || 'Desi Scroller';
+      const type = el('certTypeSelect').value;
+      const map = {
+        intern: { title: 'UNPAID INTERN AT META & YOUTUBE', desc: `has proudly scrolled ${m.reels.toLocaleString('en-IN')} Reels (${m.meters} m) today for ₹0 salary and peak brainrot.` },
+        athlete: { title: 'NATIONAL THUMB MARATHON GOLD MEDALIST', desc: `completed ${m.meters} meters of intense vertical thumb cardio without leaving the bed.` },
+        zombie: { title: 'CERTIFIED 3 AM DOPAMINE ZOMBIE', desc: `officially sacrificed ${formatDuration(m.mins)} of sleep to watch strangers dance on the internet.` },
+        taxpayer: { title: 'LIFETIME SCROLL TAX PAYER', desc: `is on track to donate ${m.yearlyDays} full days every year directly to the Algorithm.` }
+      };
+      return { name, ...map[type] };
+    }
+
+    function renderCertPreview(m = computeMetrics()) {
+      const c = getCertDetails(m);
+      el('certPreviewTitle').textContent = c.title;
+      el('certPreviewName').textContent = c.name;
+      el('certPreviewDesc').textContent = c.desc;
+    }
+
+    // Event Listeners
+    document.querySelectorAll('.nav-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+        el(`tab-${target}`).classList.add('active');
+        document.querySelectorAll('.nav-tab').forEach((b) => {
+          b.className = b === btn
+            ? 'nav-tab flex flex-col items-center justify-center gap-1 text-fuchsia-400 font-bold'
+            : 'nav-tab flex flex-col items-center justify-center gap-1 text-slate-400';
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    el('minutesSlider').addEventListener('input', (e) => { state.minutes = Number(e.target.value); renderAll(); });
+    el('paceSelect').addEventListener('change', (e) => { state.paceSec = Number(e.target.value); renderAll(); });
+    el('hourlyRateInput').addEventListener('input', (e) => { state.hourlyRate = Math.max(0, Number(e.target.value) || 0); renderAll(); });
+
+    document.querySelectorAll('.quick-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.minutes = Number(btn.getAttribute('data-mins'));
+        el('minutesSlider').value = state.minutes;
+        renderAll();
+      });
+    });
+
+    el('nextRoastBtn').addEventListener('click', () => {
+      state.roastIndex++;
+      renderAll();
+    });
+
+    document.querySelectorAll('.excuse-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const ex = EXCUSES[btn.getAttribute('data-excuse')];
+        el('excuseResult').classList.remove('hidden');
+        el('excuseScore').textContent = ex.score;
+        el('excuseBar').style.width = `${ex.pct}%`;
+        el('excuseReply').textContent = ex.reply;
+      });
+    });
+
+    el('logTodayBtn').addEventListener('click', () => {
+      const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      const day = days[new Date().getDay()];
+      const m = computeMetrics();
+      state.logs.push({ day, mins: m.mins });
+      state.logs = state.logs.slice(-7);
+      state.lifetime.reels += m.reels;
+      state.lifetime.mins += m.mins;
+      state.lifetime.meters += m.metersNum;
+      state.lifetime.logsCount += 1;
+      if (m.mins > state.maxSingleMins) state.maxSingleMins = m.mins;
+
+      saveJSON('scroll_tax_logs', state.logs);
+      saveJSON('scroll_tax_lifetime', state.lifetime);
+      try { localStorage.setItem('scroll_tax_max_mins', String(state.maxSingleMins)); } catch (e) {}
+      renderAll();
+      showToast('Logged! Lifetime stats & badges updated 🔥');
+    });
+
+    el('clearLogBtn').addEventListener('click', () => {
+      state.logs = [];
+      try { localStorage.removeItem('scroll_tax_logs'); } catch (e) {}
+      renderAll();
+      showToast('7-day log cleared');
+    });
+
+    el('detoxCheckInBtn').addEventListener('click', () => {
+      state.detoxStreak += 1;
+      try { localStorage.setItem('scroll_tax_detox', String(state.detoxStreak)); } catch (e) {}
+      renderBadgesAndLifetime();
+      showToast(`Detox Day ${state.detoxStreak} locked in! 🌱`);
+    });
+
+    el('detoxResetBtn').addEventListener('click', () => {
+      state.detoxStreak = 0;
+      try { localStorage.setItem('scroll_tax_detox', '0'); } catch (e) {}
+      renderBadgesAndLifetime();
+      showToast('Koi nahi bhai, kal se phir shuru 😂');
+    });
+
+    el('avatarBtn').addEventListener('click', () => {
+      state.avatarIdx = (state.avatarIdx + 1) % AVATARS.length;
+      try { localStorage.setItem('scroll_tax_avatar', String(state.avatarIdx)); } catch (e) {}
+      renderBadgesAndLifetime();
+    });
+
+    el('profileNameInput').addEventListener('input', (e) => {
+      state.profileName = e.target.value || 'Desi Scroller';
+      try { localStorage.setItem('scroll_tax_name', state.profileName); } catch (e) {}
+    });
+
+    el('certNameInput').addEventListener('input', () => renderCertPreview());
+    el('certTypeSelect').addEventListener('change', () => renderCertPreview());
+
+    function copyText(txt, toastMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast(toastMsg)).catch(() => fallbackCopy(txt, toastMsg));
+      } else {
+        fallbackCopy(txt, toastMsg);
+      }
+    }
+    function fallbackCopy(txt, toastMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta);
+      showToast(toastMsg);
+    }
+
+    el('copyRoastBtn').addEventListener('click', () => {
+      copyText(`${el('roastBoxText').textContent} — Scroll Tax Reality Check 🔥`, 'Roast copied!');
+    });
+
+    el('waShareRoastBtn').addEventListener('click', () => {
+      const m = computeMetrics();
+      const txt = `📱 Scroll Tax Reality Check:\nAaj ${formatDuration(m.mins)} scroll kiya = ${m.reels} Reels (${m.meters}m thumb swipe)!\n${el('roastBoxText').textContent}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
+    });
+
+    el('copyCardBtn').addEventListener('click', () => {
+      const m = computeMetrics();
+      const rank = getRankInfo(m.mins);
+      const txt = `📱 Scroll Tax Receipt (${rank.label})\nAaj: ${formatDuration(m.mins)} = ${m.reels} Reels (${m.meters}m @ 5cm/swipe)\nYearly Tax: ${m.yearlyDays} days/yr\n${el('roastBoxText').textContent}`;
+      copyText(txt, 'Receipt copied!');
+    });
+
+    el('nativeShareBtn').addEventListener('click', async () => {
+      const m = computeMetrics();
+      const txt = `Scroll Tax: Aaj ${formatDuration(m.mins)} mein ${m.reels} Reels (${m.meters}m swipe)! ${el('roastBoxText').textContent}`;
+      if (navigator.share) {
+        try { await navigator.share({ title: 'My Scroll Tax', text: txt, url: window.location.href }); } catch (e) {}
+      } else {
+        copyText(txt, 'Copied to share!');
+      }
+    });
+
+    // Helper for wrapping canvas text
+    function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(' ');
+      let line = '';
+      let currY = y;
+      for (let n = 0; n < words.length; n++) {
+        const testLine = line + words[n] + ' ';
+        if (ctx.measureText(testLine).width > maxWidth && n > 0) {
+          ctx.fillText(line, x, currY);
+          line = words[n] + ' ';
+          currY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      ctx.fillText(line, x, currY);
+    }
+
+    el('downloadPngBtn').addEventListener('click', () => {
+      const m = computeMetrics();
+      const rank = getRankInfo(m.mins);
+      const roast = el('roastBoxText').textContent;
+      const canvas = el('exportCanvas');
+      const ctx = canvas.getContext('2d');
+      const grad = ctx.createLinearGradient(0, 0, 800, 520);
+      grad.addColorStop(0, '#1e1b4b'); grad.addColorStop(0.5, '#0f172a'); grad.addColorStop(1, '#4a044e');
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, 800, 520);
+      ctx.strokeStyle = 'rgba(217, 70, 239, 0.5)'; ctx.lineWidth = 4; ctx.strokeRect(20, 20, 760, 480);
+
+      ctx.fillStyle = '#f0abfc'; ctx.font = 'bold 20px Inter, sans-serif';
+      ctx.fillText('SCROLL TAX RECEIPT', 56, 75);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 22px Inter, sans-serif';
+      ctx.fillText(rank.label, 450, 75);
+
+      ctx.fillStyle = '#cbd5e1'; ctx.font = '24px Inter, sans-serif';
+      ctx.fillText(`Aaj ka scroll time: ${formatDuration(m.mins)}`, 56, 145);
+      ctx.fillStyle = '#ffffff'; ctx.font = '900 50px Inter, sans-serif';
+      ctx.fillText(`${m.reels.toLocaleString('en-IN')} Reels (${m.meters} m)`, 56, 212);
+
+      ctx.fillStyle = 'rgba(0,0,0,0.4)'; ctx.fillRect(56, 252, 688, 130);
+      ctx.fillStyle = '#fde68a'; ctx.font = '600 22px Inter, sans-serif';
+      drawWrappedText(ctx, roast, 78, 298, 644, 32);
+
+      ctx.fillStyle = '#94a3b8'; ctx.font = '19px Inter, sans-serif';
+      ctx.fillText(`Yearly Tax: ${m.yearlyDays} days/yr  •  ${m.yearlyKm} km (@ 5cm/swipe)`, 56, 455);
+
+      const link = document.createElement('a');
+      link.download = 'scroll-tax-receipt.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('Receipt PNG saved!');
+    });
+
+    el('downloadWrappedBtn').addEventListener('click', () => {
+      const m = computeMetrics();
+      const rank = getRankInfo(m.mins);
+      const canvas = el('storyCanvas');
+      const ctx = canvas.getContext('2d');
+      const grad = ctx.createLinearGradient(0, 0, 1080, 1920);
+      grad.addColorStop(0, '#4a044e'); grad.addColorStop(0.5, '#020617'); grad.addColorStop(1, '#1e1b4b');
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 1920);
+      ctx.strokeStyle = 'rgba(217,70,239,0.5)'; ctx.lineWidth = 8; ctx.strokeRect(48, 48, 984, 1824);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#f0abfc'; ctx.font = 'bold 34px Inter, sans-serif';
+      ctx.fillText('SCROLL TAX WRAPPED', 540, 200);
+      ctx.fillStyle = '#ffffff'; ctx.font = '900 62px Inter, sans-serif';
+      ctx.fillText(rank.personality.toUpperCase(), 540, 320);
+
+      ctx.fillStyle = '#fde68a'; ctx.font = 'bold 42px Inter, sans-serif';
+      ctx.fillText(`${(m.reels * 365).toLocaleString('en-IN')} Reels / Year`, 540, 600);
+      ctx.fillStyle = '#fb7185'; ctx.font = '900 90px Inter, sans-serif';
+      ctx.fillText(`${m.yearlyDays} DAYS`, 540, 760);
+      ctx.fillStyle = '#cbd5e1'; ctx.font = '34px Inter, sans-serif';
+      ctx.fillText(`Thumb Travel: ${m.yearlyKm} km/year (@ 5cm/swipe)`, 540, 860);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fillRect(100, 1050, 880, 320);
+      ctx.fillStyle = '#fde68a'; ctx.font = '600 36px Inter, sans-serif';
+      drawWrappedText(ctx, el('roastBoxText').textContent, 540, 1150, 800, 52);
+
+      ctx.fillStyle = '#94a3b8'; ctx.font = '28px Inter, sans-serif';
+      ctx.fillText('Scroll Tax App • Zero Tracking, Pure Reality', 540, 1740);
+      ctx.textAlign = 'left';
+
+      const link = document.createElement('a');
+      link.download = 'scroll-tax-wrapped-story.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('Insta Story PNG saved!');
+    });
+
+    el('downloadCertBtn').addEventListener('click', () => {
+      const m = computeMetrics();
+      const c = getCertDetails(m);
+      const canvas = el('exportCanvas');
+      const ctx = canvas.getContext('2d');
+      const grad = ctx.createLinearGradient(0, 0, 800, 520);
+      grad.addColorStop(0, '#020617'); grad.addColorStop(0.5, '#1e1b4b'); grad.addColorStop(1, '#020617');
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, 800, 520);
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 6; ctx.strokeRect(24, 24, 752, 472);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#fcd34d'; ctx.font = 'bold 16px Inter, sans-serif';
+      ctx.fillText('MINISTRY OF WASTED TIME & DOPAMINE', 400, 80);
+      ctx.fillStyle = '#ffffff'; ctx.font = '900 26px Inter, sans-serif';
+      ctx.fillText(c.title, 400, 130);
+      ctx.fillStyle = '#94a3b8'; ctx.font = '18px Inter, sans-serif';
+      ctx.fillText('This officially certifies that', 400, 185);
+      ctx.fillStyle = '#f0abfc'; ctx.font = '900 44px Inter, sans-serif';
+      ctx.fillText(c.name, 400, 248);
+      ctx.fillStyle = '#e2e8f0'; ctx.font = '20px Inter, sans-serif';
+      drawWrappedText(ctx, c.desc, 400, 308, 640, 30);
+
+      ctx.fillStyle = '#f472b6'; ctx.font = 'bold 18px Inter, sans-serif';
+      ctx.fillText('Signed: The Algorithm  |  VERIFIED BRAINROT', 400, 445);
+      ctx.textAlign = 'left';
+
+      const link = document.createElement('a');
+      link.download = 'scroll-tax-certificate.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('Certificate PNG saved! 🏆');
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      if (window.lucide) lucide.createIcons();
+    });
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
